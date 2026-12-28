@@ -1,0 +1,952 @@
+[
+  {
+    "name": "Minimal Portfolio Website Template",
+    "slug": "minimal-portfolio-website-template",
+    "category": "Website Templates",
+    "shortDescription": "Showcase your work with a modern portfolio.",
+    "description": "A clean and responsive portfolio template for developers, designers, and freelancers.",
+    "thumbnail": "https://images.unsplash.com/photo-1467232004584-a241de8bcf5d",
+    "previewImages": [
+      "https://images.unsplash.com/photo-1467232004584-a241de8bcf5d"
+    ],
+    "file": {
+      "storageKey": "products/1/product-001.zip",
+      "fileType": "HTML, CSS, JavaScript",
+      "fileSize": 18,
+      "extension": "ZIP"
+    },
+    "price": 39,
+    "discountPrice": 29,
+    "tags": [
+      "portfolio",
+      "developer",
+      "personal website"
+    ],
+    "fileType": "ZIP",
+    "fileSize": 18,
+    "rating": 4.8,
+    "totalReviews": 15,
+    "totalSales": 126,
+    "status": "approved",
+    "seller": {
+      "name": "PixelCraft Studio",
+      "email": "pixelcraft@gmail.com",
+      "image": "https://i.pravatar.cc/150?img=12",
+      "storeName": "PixelCraft Studio"
+    },
+    "createdAt": "2026-12-01T10:00:00.000Z",
+    "updatedAt": "2026-12-01T10:00:00.000Z"
+  },
+  {
+    "name": "SaaS Landing Page UI Kit",
+    "slug": "saas-landing-page-ui-kit",
+    "category": "UI Kits",
+    "shortDescription": "Build SaaS landing pages faster.",
+    "description": "A conversion-focused SaaS landing page UI kit with reusable sections and components.",
+    "thumbnail": "https://images.unsplash.com/photo-1460925895917-afdab827c52f",
+    "previewImages": [
+      "https://images.unsplash.com/photo-1460925895917-afdab827c52f"
+    ],
+    "file": {
+      "storageKey": "products/1/product-002.fig",
+      "fileType": "Figma",
+      "fileSize": 12,
+      "extension": "FIG"
+    },
+    "price": 29,
+    "discountPrice": 19,
+    "tags": [
+      "saas",
+      "landing page",
+      "figma"
+    ],
+    "fileType": "FIG",
+    "fileSize": 12,
+    "rating": 4.7,
+    "totalReviews": 11,
+    "totalSales": 94,
+    "status": "approved",
+    "seller": {
+      "name": "PixelCraft Studio",
+      "email": "pixelcraft@gmail.com",
+      "image": "https://i.pravatar.cc/150?img=12",
+      "storeName": "PixelCraft Studio"
+    },
+    "createdAt": "2026-12-03T10:00:00.000Z",
+    "updatedAt": "2026-12-03T10:00:00.000Z"
+  },
+  {
+    "name": "E-commerce Dashboard Template",
+    "slug": "e-commerce-dashboard-template",
+    "category": "Website Templates",
+    "shortDescription": "A practical dashboard for online stores.",
+    "description": "An admin dashboard template for managing products, orders, customers, and sales analytics.",
+    "thumbnail": "https://images.unsplash.com/photo-1551288049-bebda4e38f71",
+    "previewImages": [
+      "https://images.unsplash.com/photo-1551288049-bebda4e38f71"
+    ],
+    "file": {
+      "storageKey": "products/1/product-003.zip",
+      "fileType": "React, Tailwind CSS",
+      "fileSize": 35,
+      "extension": "ZIP"
+    },
+    "price": 59,
+    "discountPrice": 45,
+    "tags": [
+      "dashboard",
+      "ecommerce",
+      "admin"
+    ],
+    "fileType": "ZIP",
+    "fileSize": 35,
+    "rating": 4.9,
+    "totalReviews": 25,
+    "totalSales": 211,
+    "status": "approved",
+    "seller": {
+      "name": "PixelCraft Studio",
+      "email": "pixelcraft@gmail.com",
+      "image": "https://i.pravatar.cc/150?img=12",
+      "storeName": "PixelCraft Studio"
+    },
+    "createdAt": "2026-12-05T10:00:00.000Z",
+    "updatedAt": "2026-12-05T10:00:00.000Z"
+  },
+  {
+    "name": "Social Media Icon Pack",
+    "slug": "social-media-icon-pack",
+    "category": "Graphics & Illustrations",
+    "shortDescription": "Scalable icons for web and app projects.",
+    "description": "A collection of clean vector icons for popular social media platforms and digital interfaces.",
+    "thumbnail": "https://images.unsplash.com/photo-1611162617474-5b21e879e113",
+    "previewImages": [
+      "https://images.unsplash.com/photo-1611162617474-5b21e879e113"
+    ],
+    "file": {
+      "storageKey": "products/1/product-004.zip",
+      "fileType": "SVG, PNG, AI",
+      "fileSize": 8,
+      "extension": "ZIP"
+    },
+    "price": 15,
+    "discountPrice": null,
+    "tags": [
+      "icons",
+      "social media",
+      "vector"
+    ],
+    "fileType": "ZIP",
+    "fileSize": 8,
+    "rating": 4.5,
+    "totalReviews": 9,
+    "totalSales": 73,
+    "status": "approved",
+    "seller": {
+      "name": "PixelCraft Studio",
+      "email": "pixelcraft@gmail.com",
+      "image": "https://i.pravatar.cc/150?img=12",
+      "storeName": "PixelCraft Studio"
+    },
+    "createdAt": "2026-12-07T10:00:00.000Z",
+    "updatedAt": "2026-12-07T10:00:00.000Z"
+  },
+  {
+    "name": "Real Estate Website UI Template",
+    "slug": "real-estate-website-ui-template",
+    "category": "Website Templates",
+    "shortDescription": "Create a property listing website.",
+    "description": "A modern real estate website template with property listings, search filters, and detail pages.",
+    "thumbnail": "https://images.unsplash.com/photo-1560518883-ce09059eeffa",
+    "previewImages": [
+      "https://images.unsplash.com/photo-1560518883-ce09059eeffa"
+    ],
+    "file": {
+      "storageKey": "products/1/product-005.zip",
+      "fileType": "HTML, CSS, JavaScript",
+      "fileSize": 28,
+      "extension": "ZIP"
+    },
+    "price": 49,
+    "discountPrice": 39,
+    "tags": [
+      "real estate",
+      "property",
+      "website"
+    ],
+    "fileType": "ZIP",
+    "fileSize": 28,
+    "rating": 4.6,
+    "totalReviews": 7,
+    "totalSales": 58,
+    "status": "approved",
+    "seller": {
+      "name": "PixelCraft Studio",
+      "email": "pixelcraft@gmail.com",
+      "image": "https://i.pravatar.cc/150?img=12",
+      "storeName": "PixelCraft Studio"
+    },
+    "createdAt": "2026-12-09T10:00:00.000Z",
+    "updatedAt": "2026-12-09T10:00:00.000Z"
+  },
+  {
+    "name": "Brand Identity Presentation Kit",
+    "slug": "brand-identity-presentation-kit",
+    "category": "Presentation Templates",
+    "shortDescription": "Present brand concepts professionally.",
+    "description": "A polished presentation kit for showcasing brand strategy, typography, colors, and mockups.",
+    "thumbnail": "https://images.unsplash.com/photo-1558655146-d09347e92766",
+    "previewImages": [
+      "https://images.unsplash.com/photo-1558655146-d09347e92766"
+    ],
+    "file": {
+      "storageKey": "products/1/product-006.zip",
+      "fileType": "PowerPoint, Google Slides",
+      "fileSize": 22,
+      "extension": "ZIP"
+    },
+    "price": 35,
+    "discountPrice": 25,
+    "tags": [
+      "branding",
+      "presentation",
+      "identity"
+    ],
+    "fileType": "ZIP",
+    "fileSize": 22,
+    "rating": 4.7,
+    "totalReviews": 10,
+    "totalSales": 81,
+    "status": "approved",
+    "seller": {
+      "name": "PixelCraft Studio",
+      "email": "pixelcraft@gmail.com",
+      "image": "https://i.pravatar.cc/150?img=12",
+      "storeName": "PixelCraft Studio"
+    },
+    "createdAt": "2026-12-11T10:00:00.000Z",
+    "updatedAt": "2026-12-11T10:00:00.000Z"
+  },
+  {
+    "name": "Restaurant Website Template",
+    "slug": "restaurant-website-template",
+    "category": "Website Templates",
+    "shortDescription": "Launch a restaurant website quickly.",
+    "description": "A responsive restaurant website template with menu, reservation, gallery, and contact sections.",
+    "thumbnail": "https://images.unsplash.com/photo-1517248135467-4c7edcad34c4",
+    "previewImages": [
+      "https://images.unsplash.com/photo-1517248135467-4c7edcad34c4"
+    ],
+    "file": {
+      "storageKey": "products/1/product-007.zip",
+      "fileType": "HTML, CSS, JavaScript",
+      "fileSize": 24,
+      "extension": "ZIP"
+    },
+    "price": 45,
+    "discountPrice": 35,
+    "tags": [
+      "restaurant",
+      "food",
+      "website"
+    ],
+    "fileType": "ZIP",
+    "fileSize": 24,
+    "rating": 4.6,
+    "totalReviews": 8,
+    "totalSales": 67,
+    "status": "approved",
+    "seller": {
+      "name": "PixelCraft Studio",
+      "email": "pixelcraft@gmail.com",
+      "image": "https://i.pravatar.cc/150?img=12",
+      "storeName": "PixelCraft Studio"
+    },
+    "createdAt": "2026-12-13T10:00:00.000Z",
+    "updatedAt": "2026-12-13T10:00:00.000Z"
+  },
+  {
+    "name": "Abstract Gradient Background Bundle",
+    "slug": "abstract-gradient-background-bundle",
+    "category": "Graphics & Illustrations",
+    "shortDescription": "Add colorful backgrounds to your designs.",
+    "description": "A bundle of vibrant abstract gradient backgrounds for banners, social posts, and presentations.",
+    "thumbnail": "https://images.unsplash.com/photo-1557682250-33bd709cbe85",
+    "previewImages": [
+      "https://images.unsplash.com/photo-1557682250-33bd709cbe85"
+    ],
+    "file": {
+      "storageKey": "products/1/product-008.zip",
+      "fileType": "JPG, PNG",
+      "fileSize": 40,
+      "extension": "ZIP"
+    },
+    "price": 18,
+    "discountPrice": 12,
+    "tags": [
+      "background",
+      "gradient",
+      "abstract"
+    ],
+    "fileType": "ZIP",
+    "fileSize": 40,
+    "rating": 4.4,
+    "totalReviews": 17,
+    "totalSales": 143,
+    "status": "approved",
+    "seller": {
+      "name": "PixelCraft Studio",
+      "email": "pixelcraft@gmail.com",
+      "image": "https://i.pravatar.cc/150?img=12",
+      "storeName": "PixelCraft Studio"
+    },
+    "createdAt": "2026-12-15T10:00:00.000Z",
+    "updatedAt": "2026-12-15T10:00:00.000Z"
+  },
+  {
+    "name": "Personal Finance Tracker UI Kit",
+    "slug": "personal-finance-tracker-ui-kit",
+    "category": "UI Kits",
+    "shortDescription": "Design a personal finance app.",
+    "description": "A finance dashboard UI kit with expense charts, budget cards, transaction lists, and account screens.",
+    "thumbnail": "https://images.unsplash.com/photo-1554224155-6726b3ff858f",
+    "previewImages": [
+      "https://images.unsplash.com/photo-1554224155-6726b3ff858f"
+    ],
+    "file": {
+      "storageKey": "products/1/product-009.fig",
+      "fileType": "Figma",
+      "fileSize": 16,
+      "extension": "FIG"
+    },
+    "price": 32,
+    "discountPrice": 24,
+    "tags": [
+      "finance",
+      "dashboard",
+      "mobile ui"
+    ],
+    "fileType": "FIG",
+    "fileSize": 16,
+    "rating": 4.8,
+    "totalReviews": 12,
+    "totalSales": 102,
+    "status": "approved",
+    "seller": {
+      "name": "PixelCraft Studio",
+      "email": "pixelcraft@gmail.com",
+      "image": "https://i.pravatar.cc/150?img=12",
+      "storeName": "PixelCraft Studio"
+    },
+    "createdAt": "2026-12-17T10:00:00.000Z",
+    "updatedAt": "2026-12-17T10:00:00.000Z"
+  },
+  {
+    "name": "Node.js REST API Starter",
+    "slug": "node.js-rest-api-starter",
+    "category": "Source Code",
+    "shortDescription": "Start backend projects with a clean structure.",
+    "description": "A structured Express and Node.js REST API starter with modular routes, controllers, and validation.",
+    "thumbnail": "https://images.unsplash.com/photo-1516321318423-f06f85e504b3",
+    "previewImages": [
+      "https://images.unsplash.com/photo-1516321318423-f06f85e504b3"
+    ],
+    "file": {
+      "storageKey": "products/2/product-010.zip",
+      "fileType": "JavaScript, Node.js",
+      "fileSize": 26,
+      "extension": "ZIP"
+    },
+    "price": 49,
+    "discountPrice": 39,
+    "tags": [
+      "nodejs",
+      "express",
+      "backend"
+    ],
+    "fileType": "ZIP",
+    "fileSize": 26,
+    "rating": 4.8,
+    "totalReviews": 23,
+    "totalSales": 188,
+    "status": "approved",
+    "seller": {
+      "name": "CodeNest Labs",
+      "email": "codenest@gmail.com",
+      "image": "https://i.pravatar.cc/150?img=32",
+      "storeName": "CodeNest Labs"
+    },
+    "createdAt": "2026-12-02T10:00:00.000Z",
+    "updatedAt": "2026-12-02T10:00:00.000Z"
+  },
+  {
+    "name": "React Admin Dashboard Source Code",
+    "slug": "react-admin-dashboard-source-code",
+    "category": "Source Code",
+    "shortDescription": "A ready-to-customize admin dashboard.",
+    "description": "A responsive React admin dashboard with reusable components, charts, and sidebar navigation.",
+    "thumbnail": "https://images.unsplash.com/photo-1559028006-448665bd7c7f",
+    "previewImages": [
+      "https://images.unsplash.com/photo-1559028006-448665bd7c7f"
+    ],
+    "file": {
+      "storageKey": "products/2/product-011.zip",
+      "fileType": "React, TypeScript",
+      "fileSize": 42,
+      "extension": "ZIP"
+    },
+    "price": 69,
+    "discountPrice": 55,
+    "tags": [
+      "react",
+      "admin",
+      "typescript"
+    ],
+    "fileType": "ZIP",
+    "fileSize": 42,
+    "rating": 4.9,
+    "totalReviews": 20,
+    "totalSales": 164,
+    "status": "approved",
+    "seller": {
+      "name": "CodeNest Labs",
+      "email": "codenest@gmail.com",
+      "image": "https://i.pravatar.cc/150?img=32",
+      "storeName": "CodeNest Labs"
+    },
+    "createdAt": "2026-12-04T10:00:00.000Z",
+    "updatedAt": "2026-12-04T10:00:00.000Z"
+  },
+  {
+    "name": "MongoDB Database Design Guide",
+    "slug": "mongodb-database-design-guide",
+    "category": "E-books",
+    "shortDescription": "Learn practical MongoDB database design.",
+    "description": "A practical e-book covering MongoDB collections, schema design, indexes, and aggregation basics.",
+    "thumbnail": "https://images.unsplash.com/photo-1544947950-fa07a98d237f",
+    "previewImages": [
+      "https://images.unsplash.com/photo-1544947950-fa07a98d237f"
+    ],
+    "file": {
+      "storageKey": "products/2/product-012.pdf",
+      "fileType": "PDF",
+      "fileSize": 9,
+      "extension": "PDF"
+    },
+    "price": 19,
+    "discountPrice": 14,
+    "tags": [
+      "mongodb",
+      "database",
+      "ebook"
+    ],
+    "fileType": "PDF",
+    "fileSize": 9,
+    "rating": 4.6,
+    "totalReviews": 11,
+    "totalSales": 91,
+    "status": "approved",
+    "seller": {
+      "name": "CodeNest Labs",
+      "email": "codenest@gmail.com",
+      "image": "https://i.pravatar.cc/150?img=32",
+      "storeName": "CodeNest Labs"
+    },
+    "createdAt": "2026-12-06T10:00:00.000Z",
+    "updatedAt": "2026-12-06T10:00:00.000Z"
+  },
+  {
+    "name": "Next.js Blog Starter Template",
+    "slug": "next.js-blog-starter-template",
+    "category": "Source Code",
+    "shortDescription": "Build a content website faster.",
+    "description": "A Next.js blog starter with responsive pages, reusable layouts, and markdown-ready content structure.",
+    "thumbnail": "https://images.unsplash.com/photo-1499951360447-b19be8fe80f5",
+    "previewImages": [
+      "https://images.unsplash.com/photo-1499951360447-b19be8fe80f5"
+    ],
+    "file": {
+      "storageKey": "products/2/product-013.zip",
+      "fileType": "Next.js, TypeScript",
+      "fileSize": 31,
+      "extension": "ZIP"
+    },
+    "price": 55,
+    "discountPrice": 44,
+    "tags": [
+      "nextjs",
+      "blog",
+      "react"
+    ],
+    "fileType": "ZIP",
+    "fileSize": 31,
+    "rating": 4.7,
+    "totalReviews": 14,
+    "totalSales": 119,
+    "status": "approved",
+    "seller": {
+      "name": "CodeNest Labs",
+      "email": "codenest@gmail.com",
+      "image": "https://i.pravatar.cc/150?img=32",
+      "storeName": "CodeNest Labs"
+    },
+    "createdAt": "2026-12-08T10:00:00.000Z",
+    "updatedAt": "2026-12-08T10:00:00.000Z"
+  },
+  {
+    "name": "API Documentation UI Template",
+    "slug": "api-documentation-ui-template",
+    "category": "UI Kits",
+    "shortDescription": "Create readable API documentation.",
+    "description": "A developer-focused documentation interface kit with navigation, code blocks, and endpoint layouts.",
+    "thumbnail": "https://images.unsplash.com/photo-1516321318423-f06f85e504b3",
+    "previewImages": [
+      "https://images.unsplash.com/photo-1516321318423-f06f85e504b3"
+    ],
+    "file": {
+      "storageKey": "products/2/product-014.fig",
+      "fileType": "Figma",
+      "fileSize": 14,
+      "extension": "FIG"
+    },
+    "price": 27,
+    "discountPrice": 20,
+    "tags": [
+      "api",
+      "documentation",
+      "developer"
+    ],
+    "fileType": "FIG",
+    "fileSize": 14,
+    "rating": 4.5,
+    "totalReviews": 6,
+    "totalSales": 46,
+    "status": "approved",
+    "seller": {
+      "name": "CodeNest Labs",
+      "email": "codenest@gmail.com",
+      "image": "https://i.pravatar.cc/150?img=32",
+      "storeName": "CodeNest Labs"
+    },
+    "createdAt": "2026-12-10T10:00:00.000Z",
+    "updatedAt": "2026-12-10T10:00:00.000Z"
+  },
+  {
+    "name": "Python Automation Scripts Bundle",
+    "slug": "python-automation-scripts-bundle",
+    "category": "Source Code",
+    "shortDescription": "Useful scripts for everyday automation.",
+    "description": "A collection of beginner-friendly Python scripts for file organization, CSV processing, and routine tasks.",
+    "thumbnail": "https://images.unsplash.com/photo-1526379095098-d400fd0bf935",
+    "previewImages": [
+      "https://images.unsplash.com/photo-1526379095098-d400fd0bf935"
+    ],
+    "file": {
+      "storageKey": "products/2/product-015.zip",
+      "fileType": "Python",
+      "fileSize": 20,
+      "extension": "ZIP"
+    },
+    "price": 35,
+    "discountPrice": 25,
+    "tags": [
+      "python",
+      "automation",
+      "scripts"
+    ],
+    "fileType": "ZIP",
+    "fileSize": 20,
+    "rating": 4.6,
+    "totalReviews": 16,
+    "totalSales": 137,
+    "status": "approved",
+    "seller": {
+      "name": "CodeNest Labs",
+      "email": "codenest@gmail.com",
+      "image": "https://i.pravatar.cc/150?img=32",
+      "storeName": "CodeNest Labs"
+    },
+    "createdAt": "2026-12-12T10:00:00.000Z",
+    "updatedAt": "2026-12-12T10:00:00.000Z"
+  },
+  {
+    "name": "Startup Pitch Deck Template",
+    "slug": "startup-pitch-deck-template",
+    "category": "Presentation Templates",
+    "shortDescription": "Present your startup idea clearly.",
+    "description": "A modern pitch deck template with problem, solution, market, traction, and financial slides.",
+    "thumbnail": "https://images.unsplash.com/photo-1556761175-b413da4baf72",
+    "previewImages": [
+      "https://images.unsplash.com/photo-1556761175-b413da4baf72"
+    ],
+    "file": {
+      "storageKey": "products/2/product-016.pptx",
+      "fileType": "PowerPoint, Google Slides",
+      "fileSize": 25,
+      "extension": "PPTX"
+    },
+    "price": 29,
+    "discountPrice": 19,
+    "tags": [
+      "startup",
+      "pitch deck",
+      "business"
+    ],
+    "fileType": "PPTX",
+    "fileSize": 25,
+    "rating": 4.7,
+    "totalReviews": 19,
+    "totalSales": 156,
+    "status": "pending",
+    "seller": {
+      "name": "CodeNest Labs",
+      "email": "codenest@gmail.com",
+      "image": "https://i.pravatar.cc/150?img=32",
+      "storeName": "CodeNest Labs"
+    },
+    "createdAt": "2026-12-14T10:00:00.000Z",
+    "updatedAt": "2026-12-14T10:00:00.000Z"
+  },
+  {
+    "name": "TypeScript Cheat Sheet",
+    "slug": "typescript-cheat-sheet",
+    "category": "E-books",
+    "shortDescription": "Quick reference for TypeScript developers.",
+    "description": "A concise TypeScript reference covering types, interfaces, generics, unions, and common patterns.",
+    "thumbnail": "https://images.unsplash.com/photo-1456324504439-367cee3b3c32",
+    "previewImages": [
+      "https://images.unsplash.com/photo-1456324504439-367cee3b3c32"
+    ],
+    "file": {
+      "storageKey": "products/2/product-017.pdf",
+      "fileType": "PDF",
+      "fileSize": 6,
+      "extension": "PDF"
+    },
+    "price": 12,
+    "discountPrice": 8,
+    "tags": [
+      "typescript",
+      "programming",
+      "cheatsheet"
+    ],
+    "fileType": "PDF",
+    "fileSize": 6,
+    "rating": 4.5,
+    "totalReviews": 24,
+    "totalSales": 203,
+    "status": "pending",
+    "seller": {
+      "name": "CodeNest Labs",
+      "email": "codenest@gmail.com",
+      "image": "https://i.pravatar.cc/150?img=32",
+      "storeName": "CodeNest Labs"
+    },
+    "createdAt": "2026-12-16T10:00:00.000Z",
+    "updatedAt": "2026-12-16T10:00:00.000Z"
+  },
+  {
+    "name": "Luxury Brand Social Media Pack",
+    "slug": "luxury-brand-social-media-pack",
+    "category": "Graphics & Illustrations",
+    "shortDescription": "Create a consistent luxury brand feed.",
+    "description": "Editable social media post and story templates designed for premium and lifestyle brands.",
+    "thumbnail": "https://images.unsplash.com/photo-1531058020387-3be344556be6",
+    "previewImages": [
+      "https://images.unsplash.com/photo-1531058020387-3be344556be6"
+    ],
+    "file": {
+      "storageKey": "products/3/product-018.zip",
+      "fileType": "PSD, PNG",
+      "fileSize": 32,
+      "extension": "ZIP"
+    },
+    "price": 34,
+    "discountPrice": 26,
+    "tags": [
+      "social media",
+      "instagram",
+      "branding"
+    ],
+    "fileType": "ZIP",
+    "fileSize": 32,
+    "rating": 4.8,
+    "totalReviews": 11,
+    "totalSales": 88,
+    "status": "pending",
+    "seller": {
+      "name": "CreativeNova",
+      "email": "creativenova@gmail.com",
+      "image": "https://i.pravatar.cc/150?img=47",
+      "storeName": "CreativeNova"
+    },
+    "createdAt": "2026-12-03T10:00:00.000Z",
+    "updatedAt": "2026-12-03T10:00:00.000Z"
+  },
+  {
+    "name": "Hand Drawn Floral Illustration Set",
+    "slug": "hand-drawn-floral-illustration-set",
+    "category": "Graphics & Illustrations",
+    "shortDescription": "Decorative hand-drawn floral assets.",
+    "description": "A floral illustration collection for invitations, packaging, posters, and editorial design.",
+    "thumbnail": "https://images.unsplash.com/photo-1490750967868-88aa4486c946",
+    "previewImages": [
+      "https://images.unsplash.com/photo-1490750967868-88aa4486c946"
+    ],
+    "file": {
+      "storageKey": "products/3/product-019.zip",
+      "fileType": "SVG, PNG, AI",
+      "fileSize": 55,
+      "extension": "ZIP"
+    },
+    "price": 24,
+    "discountPrice": 18,
+    "tags": [
+      "floral",
+      "illustration",
+      "botanical"
+    ],
+    "fileType": "ZIP",
+    "fileSize": 55,
+    "rating": 4.9,
+    "totalReviews": 21,
+    "totalSales": 176,
+    "status": "pending",
+    "seller": {
+      "name": "CreativeNova",
+      "email": "creativenova@gmail.com",
+      "image": "https://i.pravatar.cc/150?img=47",
+      "storeName": "CreativeNova"
+    },
+    "createdAt": "2026-12-05T10:00:00.000Z",
+    "updatedAt": "2026-12-05T10:00:00.000Z"
+  },
+  {
+    "name": "Modern Resume Template Bundle",
+    "slug": "modern-resume-template-bundle",
+    "category": "Presentation Templates",
+    "shortDescription": "Make a clear and professional resume.",
+    "description": "A set of clean resume and cover letter templates with editable layouts for different professions.",
+    "thumbnail": "https://images.unsplash.com/photo-1586281380349-632531db7ed4",
+    "previewImages": [
+      "https://images.unsplash.com/photo-1586281380349-632531db7ed4"
+    ],
+    "file": {
+      "storageKey": "products/3/product-020.zip",
+      "fileType": "DOCX, PDF",
+      "fileSize": 11,
+      "extension": "ZIP"
+    },
+    "price": 16,
+    "discountPrice": 12,
+    "tags": [
+      "resume",
+      "cv",
+      "career"
+    ],
+    "fileType": "ZIP",
+    "fileSize": 11,
+    "rating": 4.6,
+    "totalReviews": 29,
+    "totalSales": 242,
+    "status": "pending",
+    "seller": {
+      "name": "CreativeNova",
+      "email": "creativenova@gmail.com",
+      "image": "https://i.pravatar.cc/150?img=47",
+      "storeName": "CreativeNova"
+    },
+    "createdAt": "2026-12-07T10:00:00.000Z",
+    "updatedAt": "2026-12-07T10:00:00.000Z"
+  },
+  {
+    "name": "Mobile App Onboarding UI Kit",
+    "slug": "mobile-app-onboarding-ui-kit",
+    "category": "UI Kits",
+    "shortDescription": "Design polished onboarding experiences.",
+    "description": "A mobile onboarding UI kit with welcome screens, sign-up flows, and reusable interface elements.",
+    "thumbnail": "https://images.unsplash.com/photo-1512941937669-90a1b58e7e9",
+    "previewImages": [
+      "https://images.unsplash.com/photo-1512941937669-90a1b58e7e9"
+    ],
+    "file": {
+      "storageKey": "products/3/product-021.fig",
+      "fileType": "Figma",
+      "fileSize": 19,
+      "extension": "FIG"
+    },
+    "price": 38,
+    "discountPrice": 29,
+    "tags": [
+      "mobile app",
+      "onboarding",
+      "figma"
+    ],
+    "fileType": "FIG",
+    "fileSize": 19,
+    "rating": 4.8,
+    "totalReviews": 13,
+    "totalSales": 112,
+    "status": "pending",
+    "seller": {
+      "name": "CreativeNova",
+      "email": "creativenova@gmail.com",
+      "image": "https://i.pravatar.cc/150?img=47",
+      "storeName": "CreativeNova"
+    },
+    "createdAt": "2026-12-09T10:00:00.000Z",
+    "updatedAt": "2026-12-09T10:00:00.000Z"
+  },
+  {
+    "name": "E-book Cover Design Collection",
+    "slug": "e-book-cover-design-collection",
+    "category": "Graphics & Illustrations",
+    "shortDescription": "Design attractive digital book covers.",
+    "description": "Editable e-book cover layouts for business, education, lifestyle, and fiction publications.",
+    "thumbnail": "https://images.unsplash.com/photo-1543002588-bfa74002ed7e",
+    "previewImages": [
+      "https://images.unsplash.com/photo-1543002588-bfa74002ed7e"
+    ],
+    "file": {
+      "storageKey": "products/3/product-022.zip",
+      "fileType": "PSD, PNG",
+      "fileSize": 27,
+      "extension": "ZIP"
+    },
+    "price": 21,
+    "discountPrice": 15,
+    "tags": [
+      "ebook cover",
+      "book",
+      "graphic design"
+    ],
+    "fileType": "ZIP",
+    "fileSize": 27,
+    "rating": 4.5,
+    "totalReviews": 8,
+    "totalSales": 69,
+    "status": "pending",
+    "seller": {
+      "name": "CreativeNova",
+      "email": "creativenova@gmail.com",
+      "image": "https://i.pravatar.cc/150?img=47",
+      "storeName": "CreativeNova"
+    },
+    "createdAt": "2026-12-11T10:00:00.000Z",
+    "updatedAt": "2026-12-11T10:00:00.000Z"
+  },
+  {
+    "name": "Wedding Invitation Template Set",
+    "slug": "wedding-invitation-template-set",
+    "category": "Graphics & Illustrations",
+    "shortDescription": "Create coordinated wedding stationery.",
+    "description": "Elegant editable wedding invitation designs with matching RSVP and details cards.",
+    "thumbnail": "https://images.unsplash.com/photo-1519741497674-611481863552",
+    "previewImages": [
+      "https://images.unsplash.com/photo-1519741497674-611481863552"
+    ],
+    "file": {
+      "storageKey": "products/3/product-023.zip",
+      "fileType": "PSD, PDF, PNG",
+      "fileSize": 15,
+      "extension": "ZIP"
+    },
+    "price": 25,
+    "discountPrice": 19,
+    "tags": [
+      "wedding",
+      "invitation",
+      "stationery"
+    ],
+    "fileType": "ZIP",
+    "fileSize": 15,
+    "rating": 4.7,
+    "totalReviews": 12,
+    "totalSales": 97,
+    "status": "pending",
+    "seller": {
+      "name": "CreativeNova",
+      "email": "creativenova@gmail.com",
+      "image": "https://i.pravatar.cc/150?img=47",
+      "storeName": "CreativeNova"
+    },
+    "createdAt": "2026-12-13T10:00:00.000Z",
+    "updatedAt": "2026-12-13T10:00:00.000Z"
+  },
+  {
+    "name": "Educational Worksheet Bundle",
+    "slug": "educational-worksheet-bundle",
+    "category": "E-books",
+    "shortDescription": "Ready-to-print learning resources.",
+    "description": "Printable educational worksheets for early learners, including activity and practice pages.",
+    "thumbnail": "https://images.unsplash.com/photo-1503676260728-1c00da094a0b",
+    "previewImages": [
+      "https://images.unsplash.com/photo-1503676260728-1c00da094a0b"
+    ],
+    "file": {
+      "storageKey": "products/3/product-024.pdf",
+      "fileType": "PDF",
+      "fileSize": 48,
+      "extension": "PDF"
+    },
+    "price": 17,
+    "discountPrice": 13,
+    "tags": [
+      "education",
+      "worksheet",
+      "printable"
+    ],
+    "fileType": "PDF",
+    "fileSize": 48,
+    "rating": 4.6,
+    "totalReviews": 16,
+    "totalSales": 131,
+    "status": "pending",
+    "seller": {
+      "name": "CreativeNova",
+      "email": "creativenova@gmail.com",
+      "image": "https://i.pravatar.cc/150?img=47",
+      "storeName": "CreativeNova"
+    },
+    "createdAt": "2026-12-15T10:00:00.000Z",
+    "updatedAt": "2026-12-15T10:00:00.000Z"
+  },
+  {
+    "name": "3D Icon Collection for Apps",
+    "slug": "3d-icon-collection-for-apps",
+    "category": "Graphics & Illustrations",
+    "shortDescription": "Add depth to digital interfaces.",
+    "description": "A colorful 3D icon collection for app interfaces, product pages, presentations, and marketing visuals.",
+    "thumbnail": "https://images.unsplash.com/photo-1634017839464-5c339ebe3cb4",
+    "previewImages": [
+      "https://images.unsplash.com/photo-1634017839464-5c339ebe3cb4"
+    ],
+    "file": {
+      "storageKey": "products/3/product-025.zip",
+      "fileType": "PNG, GLB",
+      "fileSize": 36,
+      "extension": "ZIP"
+    },
+    "price": 42,
+    "discountPrice": 32,
+    "tags": [
+      "3d icons",
+      "app design",
+      "illustration"
+    ],
+    "fileType": "ZIP",
+    "fileSize": 36,
+    "rating": 4.9,
+    "totalReviews": 18,
+    "totalSales": 154,
+    "status": "pending",
+    "seller": {
+      "name": "CreativeNova",
+      "email": "creativenova@gmail.com",
+      "image": "https://i.pravatar.cc/150?img=47",
+      "storeName": "CreativeNova"
+    },
+    "createdAt": "2026-12-18T10:00:00.000Z",
+    "updatedAt": "2026-12-18T10:00:00.000Z"
+  }
+]

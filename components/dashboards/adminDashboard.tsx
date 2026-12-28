@@ -52,6 +52,7 @@ import { CreateEquipment } from "./create-equipment";
 import { PendingEquipmentTable } from "./PendingEquipmentTable";
 import { getCustomerBookings } from "@/lib/api/booking";
 import RemovedEquipmentDialog from "./remove-booking-item";
+import { PixelmartAdminOverview } from "./pixelmart-admin-overview";
 
 export default async function AdminDashboard() {
 
@@ -91,7 +92,7 @@ export default async function AdminDashboard() {
                         </h1>
 
                         <p className="text-[#A1A1AA] mt-3 text-base md:text-lg">
-                            Track your rentals, saved equipment, and account details.
+                            Manage the marketplace catalog, users, and product reviews.
                         </p>
                     </div>
 
@@ -100,13 +101,20 @@ export default async function AdminDashboard() {
 
                 {/* Dashboard Tabs */}
                 <Tabs
-                    defaultValue="rentals"
+                    defaultValue="overview"
                     orientation="vertical"
                     className="grid grid-cols-1 lg:grid-cols-[250px_minmax(0,1fr)] gap-5 items-start w-full"
                 >
 
                     {/* Sidebar Navigation */}
                     <TabsList className="glass h-fit w-full lg:sticky lg:top-[92px] lg:self-start flex flex-col items-stretch justify-start gap-2 p-3 rounded-[20px] [&]:[border:1px_solid_#d9ceff2e] [&]:[border-radius:14px] [&]:[background:radial-gradient(125%_90%_at_0%_0%,#a56eff20,transparent_58%),radial-gradient(105%_90%_at_100%_100%,#e879f914,transparent_62%),linear-gradient(145deg,#282541b8_0%,#171725b8_54%,#121a27c2_100%)] [&]:[box-shadow:inset_0_1px_0_#ffffff16,0_16px_42px_#05061145] [&]:[backdrop-filter:blur(22px)_saturate(155%)] [&[data-slot=card]]:[padding-block:0] [&[data-slot=card]]:[gap:0] [&.padded[data-slot=card]]:[padding:clamp(16px,3vw,30px)] [&.info-card[data-slot=card]]:[padding:18px] [&.metric[data-slot=card]]:[padding:15px] [&.metric[data-slot=card]]:[gap:12px] [&.metric[data-slot=card]]:[flex-direction:row] [&.filters[data-slot=card]]:[padding:15px] [&.filters[data-slot=card]]:[gap:12px] [&.filters[data-slot=card]]:[display:grid] [&:not(.catalog-filter-card)]:[border-color:#e0d8ff3b] [&:not(.catalog-filter-card)]:[background:radial-gradient(125%_90%_at_0%_0%,#a56eff29,transparent_58%),radial-gradient(105%_90%_at_100%_100%,#e879f91c,transparent_62%),linear-gradient(145deg,#393253a8_0%,#202139a8_54%,#142333b8_100%)] [&:not(.catalog-filter-card)]:[box-shadow:inset_0_1px_0_#ffffff24,inset_0_-1px_0_#ffffff08,0_16px_42px_#05061150] [&:not(.catalog-filter-card)]:[backdrop-filter:blur(24px)_saturate(170%)] [&.category-card:hover]:[border-color:#bca2ff9c] [&.category-card:hover]:[background:radial-gradient(120%_90%_at_0%_0%,#b77bff42,transparent_58%),radial-gradient(100%_90%_at_100%_100%,#e879f925,transparent_62%),linear-gradient(145deg,#45365fb8,#1c263bb8)] [&.category-card]:[white-space:normal] [&.category-card]:[height:auto]">
+                        <TabsTrigger
+                            value="overview"
+                            className="w-full justify-start gap-3 px-3 py-4 rounded-xl text-base font-semibold text-[#D4D4D8] bg-transparent border-0 shadow-none outline-none focus-visible:ring-0 focus-visible:ring-offset-0 focus-visible:outline-none data-[state=active]:bg-[#49316F] data-[state=active]:text-white data-[state=active]:border-0 data-[state=active]:shadow-none hover:bg-white/5 border-[#d5d0ff28]"
+                        >
+                            <FiActivity size={21} />
+                            Overview
+                        </TabsTrigger>
                         <TabsTrigger
                             value="rentals"
                             className="w-full justify-start gap-3 px-3 py-4 rounded-xl text-base font-semibold
@@ -173,6 +181,13 @@ export default async function AdminDashboard() {
 
                     {/* Right Side Content */}
                     <div className="min-w-0 w-full relative">
+
+                        <TabsContent
+                            value="overview"
+                            className="mt-0 w-full outline-none focus-visible:ring-0"
+                        >
+                            <PixelmartAdminOverview />
+                        </TabsContent>
 
                         <TabsContent
                             value="rentals"

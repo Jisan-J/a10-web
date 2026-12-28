@@ -7,6 +7,7 @@ import { useState } from "react"
 import { useSession } from "@/lib/auth-client"
 import DropdownProfile from "./deopdown-profile"
 import { FiGrid } from "react-icons/fi"
+import { getDashboardPath } from "@/lib/roles"
 
 export function Navbar() {
   const { data: session, isPending } = useSession()
@@ -34,14 +35,14 @@ export function Navbar() {
         <Link
           href="/"
           className="brand [&]:[display:inline-flex] [&]:[align-items:center] [&]:[flex:none] [&]:[gap:10px] [&]:[min-height:44px] [&]:[font:700_25px/1_Space_Grotesk] [&]:[letter-spacing:-.065em] [&_>_span:last-child_>_span]:[color:#c1a5ff] max-[680px]:[&]:[gap:8px] max-[680px]:[&]:[font-size:22px] max-[380px]:[&]:[gap:6px] max-[380px]:[&]:[font-size:20px]"
-          aria-label="GearGrid home"
+          aria-label="PixelMart home"
           onClick={closeMenu}
         >
           <span className="brand-mark hidden md:flex justify-center [&]:[width:38px] [&]:[height:38px] [&]:[display:grid] [&]:[place-items:center] [&]:[color:#fff] [&]:[border-radius:10px] [&]:[background:linear-gradient(145deg,#9555ff,#6325cc)] [&]:[border:1px_solid_#c5a2ff65] [&]:[box-shadow:inset_0_1px_0_#fff3,0_5px_20px_#7427d04d] max-[680px]:[&]:[width:34px] max-[680px]:[&]:[height:34px] max-[380px]:[&]:[width:32px] max-[380px]:[&]:[height:32px]">
             <FiGrid size={23} className=" shrink-0" aria-hidden="true" />
           </span>
           <span>
-            Gear<span>Grid</span>
+            Pixel<span>Mart</span>
           </span>
         </Link>
 
@@ -53,9 +54,26 @@ export function Navbar() {
           <Link href="/" onClick={closeMenu}>
             Home
           </Link>
-          <Link href="/equipment/" onClick={closeMenu}>
-            All Equipment
+          <Link href="/products" onClick={closeMenu}>
+            Explore Products
           </Link>
+          <Link href="/become-a-seller" onClick={closeMenu}>
+            Become a Seller
+          </Link>
+          <Link href="/about" onClick={closeMenu}>
+            About
+          </Link>
+          <Link href="/contact" onClick={closeMenu}>
+            Contact
+          </Link>
+          {session?.user && (
+            <Link
+              href={getDashboardPath(session.user.role)}
+              onClick={closeMenu}
+            >
+              Dashboard
+            </Link>
+          )}
 
           {!session?.user && !isPending && (
             <Link

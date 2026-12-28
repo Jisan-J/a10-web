@@ -27,6 +27,7 @@ import { signOut, useSession } from "@/lib/auth-client";
 import { useRouter } from "next/navigation";
 import Link from "next/link";
 import LogOutDialog from "./logout-dialog"
+import { getDashboardPath } from "@/lib/roles"
 
 export default function DropdownProfile() {
     const router = useRouter();
@@ -64,7 +65,7 @@ export default function DropdownProfile() {
                     </Link>
                 </DropdownMenuItem>
                 <DropdownMenuItem asChild onSelect={() => setOpen(false)}>
-                    <Link href={`/dashboards/${userRole}`} className="flex items-center gap-2">
+                    <Link href={getDashboardPath(userRole)} className="flex items-center gap-2">
                         <CreditCardIcon />
                         Dashboard
                     </Link>

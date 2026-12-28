@@ -1,6 +1,5 @@
 'use client'
 
-import { useState } from 'react'
 import { FiArrowRight } from 'react-icons/fi'
 
 import { Action } from '@/components/action'
@@ -8,13 +7,12 @@ import { Heading } from '@/components/heading'
 import { Field } from '@/components/field'
 import { Card } from '@/components/ui/card'
 import { Input } from '@/components/ui/input'
-import { RadioGroup, RadioGroupItem } from '@/components/ui/radio-group'
-import { Label } from '@/components/ui/label'
 import { toast } from 'sonner'
 import { authClient, signIn } from '@/lib/auth-client'
 import { Button } from './ui/button'
 import { useRouter } from 'next/navigation'
 import { FaGoogle } from 'react-icons/fa'
+import { getDashboardPath } from '@/lib/roles'
 
 const handleGoogleSignIn = async () => {
   try {
@@ -50,7 +48,12 @@ export function Login() {
     });
     if (!error && data) {
       toast.success('Login successful')
-      router.push('/')
+      const callbackURL = new URLSearchParams(window.location.search).get('callbackURL')
+      const safeCallbackURL =
+        callbackURL?.startsWith('/') && !callbackURL.startsWith('//')
+          ? callbackURL
+          : getDashboardPath(data.user.role)
+      router.push(safeCallbackURL)
     } else {
       toast.error('Email or password is incorrect')
     }
@@ -60,9 +63,9 @@ export function Login() {
       <Card className="auth glass padded [&]:[padding:clamp(16px,3vw,30px)] [&]:[max-width:540px] [&]:[margin:12px_auto] [&]:[border:1px_solid_#d9ceff2e] [&]:[border-radius:14px] [&]:[background:radial-gradient(125%_90%_at_0%_0%,#a56eff20,transparent_58%),radial-gradient(105%_90%_at_100%_100%,#e879f914,transparent_62%),linear-gradient(145deg,#282541b8_0%,#171725b8_54%,#121a27c2_100%)] [&]:[box-shadow:inset_0_1px_0_#ffffff16,0_16px_42px_#05061145] [&]:[backdrop-filter:blur(22px)_saturate(155%)] [&[data-slot=card]]:[padding-block:0] [&[data-slot=card]]:[gap:0] [&.padded[data-slot=card]]:[padding:clamp(16px,3vw,30px)] [&.info-card[data-slot=card]]:[padding:18px] [&.metric[data-slot=card]]:[padding:15px] [&.metric[data-slot=card]]:[gap:12px] [&.metric[data-slot=card]]:[flex-direction:row] [&.filters[data-slot=card]]:[padding:15px] [&.filters[data-slot=card]]:[gap:12px] [&.filters[data-slot=card]]:[display:grid] [&:not(.catalog-filter-card)]:[border-color:#e0d8ff3b] [&:not(.catalog-filter-card)]:[background:radial-gradient(125%_90%_at_0%_0%,#a56eff29,transparent_58%),radial-gradient(105%_90%_at_100%_100%,#e879f91c,transparent_62%),linear-gradient(145deg,#393253a8_0%,#202139a8_54%,#142333b8_100%)] [&:not(.catalog-filter-card)]:[box-shadow:inset_0_1px_0_#ffffff24,inset_0_-1px_0_#ffffff08,0_16px_42px_#05061150] [&:not(.catalog-filter-card)]:[backdrop-filter:blur(24px)_saturate(170%)] [&.category-card:hover]:[border-color:#bca2ff9c] [&.category-card:hover]:[background:radial-gradient(120%_90%_at_0%_0%,#b77bff42,transparent_58%),radial-gradient(100%_90%_at_100%_100%,#e879f925,transparent_62%),linear-gradient(145deg,#45365fb8,#1c263bb8)] [&.category-card]:[white-space:normal] [&.category-card]:[height:auto]">
         <Heading
           level={1}
-          label="GEARGRID"
+          label="PIXELMART"
           title="Welcome back"
-          copy="Log in to manage your equipment rentals."
+          copy="Sign in to discover and manage your digital products."
         />
 
         <div className="form-stack [&]:[display:grid] [&]:[gap:14px]">
@@ -94,7 +97,7 @@ export function Login() {
 
         <div className="mt-4">
           <Action kind="ghost" href="/register/">
-            New to GearGrid? Register
+            New to PixelMart? Register
           </Action>
         </div>
       </Card>
@@ -103,7 +106,7 @@ export function Login() {
 }
 
 export function Register() {
-  const [role, setRole] = useState('customer');
+  const router = useRouter()
 
   const handleSignUp = async (e: React.FormEvent<HTMLFormElement>) => {
     e.preventDefault();
@@ -117,14 +120,14 @@ export function Register() {
       email: user.email as string,
       password: user.password as string,
       image: user.image as string,
-      phone: Number(user.phone),
-      role,
+      role: 'buyer',
     });
-
-    console.log('Sign up response:', { data, error });
 
     if (!error && data) {
       toast.success('Account created')
+      router.push(getDashboardPath('buyer'))
+    } else {
+      toast.error(error?.message || 'Could not create your account.')
     }
   }
 
@@ -133,9 +136,9 @@ export function Register() {
       <Card className="auth glass padded [&]:[padding:clamp(16px,3vw,30px)] [&]:[max-width:540px] [&]:[margin:12px_auto] [&]:[border:1px_solid_#d9ceff2e] [&]:[border-radius:14px] [&]:[background:radial-gradient(125%_90%_at_0%_0%,#a56eff20,transparent_58%),radial-gradient(105%_90%_at_100%_100%,#e879f914,transparent_62%),linear-gradient(145deg,#282541b8_0%,#171725b8_54%,#121a27c2_100%)] [&]:[box-shadow:inset_0_1px_0_#ffffff16,0_16px_42px_#05061145] [&]:[backdrop-filter:blur(22px)_saturate(155%)] [&[data-slot=card]]:[padding-block:0] [&[data-slot=card]]:[gap:0] [&.padded[data-slot=card]]:[padding:clamp(16px,3vw,30px)] [&.info-card[data-slot=card]]:[padding:18px] [&.metric[data-slot=card]]:[padding:15px] [&.metric[data-slot=card]]:[gap:12px] [&.metric[data-slot=card]]:[flex-direction:row] [&.filters[data-slot=card]]:[padding:15px] [&.filters[data-slot=card]]:[gap:12px] [&.filters[data-slot=card]]:[display:grid] [&:not(.catalog-filter-card)]:[border-color:#e0d8ff3b] [&:not(.catalog-filter-card)]:[background:radial-gradient(125%_90%_at_0%_0%,#a56eff29,transparent_58%),radial-gradient(105%_90%_at_100%_100%,#e879f91c,transparent_62%),linear-gradient(145deg,#393253a8_0%,#202139a8_54%,#142333b8_100%)] [&:not(.catalog-filter-card)]:[box-shadow:inset_0_1px_0_#ffffff24,inset_0_-1px_0_#ffffff08,0_16px_42px_#05061150] [&:not(.catalog-filter-card)]:[backdrop-filter:blur(24px)_saturate(170%)] [&.category-card:hover]:[border-color:#bca2ff9c] [&.category-card:hover]:[background:radial-gradient(120%_90%_at_0%_0%,#b77bff42,transparent_58%),radial-gradient(100%_90%_at_100%_100%,#e879f925,transparent_62%),linear-gradient(145deg,#45365fb8,#1c263bb8)] [&.category-card]:[white-space:normal] [&.category-card]:[height:auto]">
         <Heading
           level={1}
-          label="GEARGRID"
+          label="PIXELMART"
           title="Create your account"
-          copy="Find equipment for your next project or list your own."
+          copy="Create a buyer account to discover digital products."
         />
 
         <div className="form-stack [&]:[display:grid] [&]:[gap:14px]">
@@ -148,53 +151,23 @@ export function Register() {
             <Field label="Email">
               <Input type="email" name='email' placeholder="alex@example.com" required />
             </Field>
-            <Field label="Phone">
-              <Input type="number" name='phone' placeholder="+8801.....565" required />
-            </Field>
-
             <Field label="Password">
               <Input
                 type="password"
                 name='password'
                 placeholder="Choose a password"
                 minLength={6}
-                pattern="(?=.*[a-z])(?=.*[A-Z])(?=.*[0-9])(?=.*[^A-Za-z0-9\s]).{6,}"
-                title="Use at least 6 characters, including uppercase and lowercase letters, a number, and a symbol."
+                pattern="(?=.*[a-z])(?=.*[A-Z]).{6,}"
+                title="Use at least 6 characters, including an uppercase and a lowercase letter."
                 required
               />
               <p className="text-sm text-[#b8b7cc]">
-                Use at least 6 characters, including uppercase and lowercase letters, a number, and a symbol.
+                Use at least 6 characters, including an uppercase and a lowercase letter.
               </p>
             </Field>
             <Field label="Image URL">
               <Input type="url" name='image' placeholder="profile image url (optional)" />
             </Field>
-
-            {/* Account Role Selection */}
-            <div className="space-y-3">
-              <Label>You are</Label>
-
-              <RadioGroup
-                value={role}
-                onValueChange={setRole}
-                className="grid grid-cols-2 gap-3"
-              >
-                <div className="flex items-center gap-2 rounded-lg border p-3 border-[#d5d0ff28]">
-                  <RadioGroupItem value="customer" id="customer" />
-                  <Label htmlFor="customer" className="cursor-pointer" >
-                    customer
-                  </Label>
-                </div>
-
-                <div className="flex items-center gap-2 rounded-lg border p-3 border-[#d5d0ff28]">
-                  <RadioGroupItem value="owner" id="owner" />
-                  <Label htmlFor="owner" className="cursor-pointer">
-                    owner
-                  </Label>
-                </div>
-              </RadioGroup>
-            </div>
-
 
             <Button type="submit" className='my-4'>
               Create account
