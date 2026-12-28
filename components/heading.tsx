@@ -1,0 +1,6 @@
+import type { ReactNode } from 'react'
+
+export function Heading({label,title,copy,action,level=2}:{label?:string;title:string;copy?:string;action?:ReactNode;level?:1|2}) {
+  const Tag=level===1?'h1':'h2'
+  return <div className="section-heading [&]:[display:flex] [&]:[justify-content:space-between] [&]:[gap:14px] [&]:[align-items:flex-end] [&]:[margin-bottom:18px] [&_h2]:[font-size:clamp(29px,3vw,43px)] [&_h2]:[font-weight:700] [&_h2]:[letter-spacing:-.057em] [&_.screen-title]:[font-size:clamp(29px,3vw,43px)] [&_.screen-title]:[font-weight:700] [&_.screen-title]:[letter-spacing:-.057em] [&_.eyebrow]:[margin-bottom:7px] max-[680px]:[&]:[flex-wrap:wrap] max-[680px]:[&]:[align-items:flex-start]"><div>{label&&<p className="eyebrow [&]:[display:flex] [&]:[width:fit-content] [&]:[align-items:center] [&]:[gap:8px] [&]:[font-weight:800] [&]:[font-size:14px] [&]:[letter-spacing:.105em] [&]:[line-height:1.3] [&]:[color:#cebaff] [&_i]:[width:6px] [&_i]:[height:6px] [&_i]:[background:#d8a1ff] [&_i]:[border-radius:50%] [&_i]:[flex:none] [&_i]:[box-shadow:0_0_9px_#d8a1ff99] max-[680px]:[&]:[letter-spacing:.075em]"><i/>{label}</p>}<Tag className="screen-title">{title}</Tag>{copy&&<p className="muted mt-2 [&]:[color:#b8b7cc]">{copy}</p>}</div>{action}</div>
+}
