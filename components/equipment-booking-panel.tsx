@@ -1,12 +1,15 @@
 "use client"
 
 import { useRouter } from "next/navigation"
-import { ShoppingBag, ShieldCheck } from "lucide-react"
+import { ShoppingBag, ShieldCheck, ArrowRight, Mail } from "lucide-react"
 
 import { Button } from "@/components/ui/button"
 import { Card, CardContent } from "@/components/ui/card"
 import { useSession } from "@/lib/auth-client"
 import type { EquipmentDataType } from "@/lib/eqtype"
+import Link from "next/link"
+import { Badge } from "./ui/badge"
+import Image from "next/image"
 
 export function EquipmentBookingPanel({
   equipment,
@@ -73,6 +76,63 @@ export function EquipmentBookingPanel({
           Buy now
         </Button>
       </CardContent>
+        <div className="px-4">
+
+                                <h2 className="text-lg font-bold text-white p-4">
+                                    Seller Information
+                                </h2>
+
+                                <div className="equipment-detail-tile flex flex-col sm:flex-row sm:items-center justify-between gap-4 rounded-xl p-4">
+
+                                    <div className="flex items-center gap-3 min-w-0">
+
+                                        <div className="relative w-12 h-12 rounded-full overflow-hidden border border-purple-400/30 shrink-0">
+                                            <Image
+                                                src={equipment?.seller?.image}
+                                                alt={equipment?.seller?.name}
+                                                fill
+                                                sizes="48px"
+                                                className="object-cover"
+                                            />
+                                        </div>
+
+                                        <div className="min-w-0 space-y-1">
+
+                                            <p className="font-bold text-white truncate">
+                                                {equipment?.seller?.name}
+                                            </p>
+
+                                            <p className="text-xs text-[#A1A1AA] flex items-center gap-1.5 truncate">
+                                                <Mail size={13} />
+                                                {equipment?.seller?.email}
+                                            </p>
+                                        </div>
+
+                                    </div>
+
+                                    <div className="flex w-full flex-col items-start gap-2 sm:w-auto sm:items-end">
+                                        <Badge className="bg-purple-500/10 text-purple-300 border border-purple-400/20 w-fit">
+                                            <ShieldCheck size={13} className="mr-1" />
+                                            Product Owner
+                                        </Badge>
+
+                                        <Button
+                                            asChild
+                                            size="sm"
+                                            className="equipment-request-button rounded-lg text-white"
+                                        >
+                                            <Link
+                                                href={`/equipment?email=${encodeURIComponent(equipment?.seller?.email)}&ownerName=${encodeURIComponent(equipment?.seller?.name)}`}
+                                            >
+                                                View all equipment
+                                                <ArrowRight size={15} className="ml-1" />
+                                            </Link>
+                                        </Button>
+                                    </div>
+
+                                </div>
+
+                            </div>
     </Card>
   )
 }

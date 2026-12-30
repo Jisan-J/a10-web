@@ -7,13 +7,13 @@ import type {
   ProductReview,
 } from "@/lib/api/marketplace"
 import { PurchaseActions } from "./purchase-actions"
+import { EquipmentDataType } from "@/lib/eqtype"
 
 export function ProductDetail({
   product,
-  reviews,
+
 }: {
-  product: MarketplaceProduct
-  reviews: ProductReview[]
+  product: EquipmentDataType
 }) {
   const price = product.discountPrice ?? product.price
 
@@ -30,14 +30,16 @@ export function ProductDetail({
       <div className="grid gap-8 lg:grid-cols-[minmax(0,1.5fr)_minmax(320px,0.8fr)]">
         <div className="space-y-5">
           <div className="relative aspect-[16/10] overflow-hidden rounded-2xl bg-slate-100">
-            <Image
-              src={product.thumbnail}
-              alt={product.name}
-              fill
-              priority
-              sizes="(max-width: 1024px) 100vw, 65vw"
-              className="object-cover"
-            />
+            {product.thumbnail && (
+              <Image
+                src={product.thumbnail}
+                alt={product.name}
+                fill
+                priority
+                sizes="(max-width: 1024px) 100vw, 65vw"
+                className="object-cover"
+              />
+            )}
           </div>
           {product.previewImages.length > 0 && (
             <div className="grid grid-cols-3 gap-3 sm:grid-cols-4">
@@ -92,7 +94,7 @@ export function ProductDetail({
                 {product.rating.toFixed(1)}
               </div>
             </div>
-            {reviews.length > 0 ? (
+           {/*  {reviews?.length > 0 ? (
               <div className="mt-5 divide-y divide-slate-100">
                 {reviews.map((review) => (
                   <article className="py-4 first:pt-0" key={review._id}>
@@ -125,7 +127,7 @@ export function ProductDetail({
               <p className="mt-5 text-sm text-slate-500">
                 No verified reviews yet.
               </p>
-            )}
+            )} */}
           </section>
         </div>
 

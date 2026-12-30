@@ -105,7 +105,7 @@ const EquipmentDetails = async ({
                                     Product Details
                                 </h2>
 
-                                <div className="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-3 gap-3">
+                                <div className="product-details">
 
                                     {/* Category */}
                                     <div className="equipment-detail-tile rounded-xl p-4 space-y-2">
@@ -135,15 +135,7 @@ const EquipmentDetails = async ({
                                     </div>
 
                                     {/* Rental Price */}
-                                    <div className="rounded-xl p-4 ">
-                                        <p className="text-[11px] uppercase tracking-wider text-[#A1A1AA]">
-                                            Product Price
-                                        </p>
-
-                                        <div className="text-2xl font-extrabold ">
-                                            ${price.toFixed(2)}
-                                        </div>
-                                    </div>
+                                  
 
 
                                     {/* Rental Type */}
@@ -162,63 +154,7 @@ const EquipmentDetails = async ({
 
 
                             {/* Owner Information */}
-                            <div className="space-y-4">
-
-                                <h2 className="text-lg font-bold text-white">
-                                    Seller Information
-                                </h2>
-
-                                <div className="equipment-detail-tile flex flex-col sm:flex-row sm:items-center justify-between gap-4 rounded-xl p-4">
-
-                                    <div className="flex items-center gap-3 min-w-0">
-
-                                        <div className="relative w-12 h-12 rounded-full overflow-hidden border border-purple-400/30 shrink-0">
-                                            <Image
-                                                src={equipment?.seller?.image}
-                                                alt={equipment?.seller?.name}
-                                                fill
-                                                sizes="48px"
-                                                className="object-cover"
-                                            />
-                                        </div>
-
-                                        <div className="min-w-0 space-y-1">
-
-                                            <p className="font-bold text-white truncate">
-                                                {equipment?.seller?.name}
-                                            </p>
-
-                                            <p className="text-xs text-[#A1A1AA] flex items-center gap-1.5 truncate">
-                                                <Mail size={13} />
-                                                {equipment?.seller?.email}
-                                            </p>
-                                        </div>
-
-                                    </div>
-
-                                    <div className="flex w-full flex-col items-start gap-2 sm:w-auto sm:items-end">
-                                        <Badge className="bg-purple-500/10 text-purple-300 border border-purple-400/20 w-fit">
-                                            <ShieldCheck size={13} className="mr-1" />
-                                            Product Owner
-                                        </Badge>
-
-                                        <Button
-                                            asChild
-                                            size="sm"
-                                            className="equipment-request-button rounded-lg text-white"
-                                        >
-                                            <Link
-                                                href={`/equipment?email=${encodeURIComponent(equipment?.seller?.email)}&ownerName=${encodeURIComponent(equipment?.seller?.name)}`}
-                                            >
-                                                View all equipment
-                                                <ArrowRight size={15} className="ml-1" />
-                                            </Link>
-                                        </Button>
-                                    </div>
-
-                                </div>
-
-                            </div>
+                          
 
 
                         </CardContent>

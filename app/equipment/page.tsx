@@ -47,8 +47,10 @@ const Allequipment = async ({
                 ownerEmail;
         const categoryMatches =
             !params.category || equipment.category === params.category;
+        const equipmentType = equipment.rentalType ?? equipment.fileType;
         const rentalTypeMatches =
-            !params.rentalType || equipment.rentalType === params.rentalType;
+            !params.rentalType ||
+            equipmentType?.toLowerCase() === params.rentalType.toLowerCase();
         const priceMatches =
             !params.price ||
             params.price === "all" ||

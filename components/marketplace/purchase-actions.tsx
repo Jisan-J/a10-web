@@ -5,11 +5,12 @@ import { toast } from "sonner"
 import { useSession } from "@/lib/auth-client"
 import type { MarketplaceProduct } from "@/lib/api/marketplace"
 import { CART_STORAGE_KEY, parseCart, saveCart } from "@/lib/cart"
+import { EquipmentDataType } from "@/lib/eqtype"
 
 export function PurchaseActions({
   product,
 }: {
-  product: MarketplaceProduct
+  product: EquipmentDataType
 }) {
   const router = useRouter()
   const { data: session } = useSession()
@@ -40,7 +41,7 @@ export function PurchaseActions({
           productId,
           slug: product.slug,
           name: product.name,
-          thumbnail: product.thumbnail,
+          thumbnail: product.thumbnail ?? "",
           unitPrice: product.discountPrice ?? product.price,
           quantity: 1,
         },

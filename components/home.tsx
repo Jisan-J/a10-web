@@ -2,6 +2,9 @@ import Link from "next/link"
 import { connection } from "next/server"
 
 import EquipmentCard from "@/components/equipment-card"
+import FeaturedCreators from "@/components/featured-creators"
+import TrendingProducts from "@/components/trending-products"
+import WhyChoosePixelMart from "@/components/why-choose-pixelmart"
 import { getHomePageEquipment } from "@/lib/api/equipments"
 import type { EquipmentDataType } from "@/lib/eqtype"
 
@@ -11,7 +14,7 @@ export async function Home() {
   const equipment: EquipmentDataType[] = await getHomePageEquipment()
 
   return (
-    <main className="shell main [&]:[flex:1] [&]:[width:min(100%_-_96px,_1280px)] [&]:[margin-inline:auto] [&]:[padding-block:38px_70px] max-[900px]:[&]:[width:calc(100%_-_48px)] max-[680px]:[&]:[width:calc(100%_-_32px)]">
+    <main className="shell main [&]:[margin-inline:auto] [&]:[width:min(100%_-_96px,_1280px)] [&]:[flex:1] [&]:[padding-block:38px_70px] max-[900px]:[&]:[width:calc(100%_-_48px)] max-[680px]:[&]:[width:calc(100%_-_32px)]">
       <section className="hero glass relative overflow-hidden rounded-3xl border p-7 sm:p-12">
         <div className="hero-shade absolute inset-0" aria-hidden="true" />
         <div className="hero-copy relative z-10 max-w-2xl">
@@ -25,10 +28,7 @@ export async function Home() {
             Browse approved equipment from local owners and book the rental
             period and quantity that work for you.
           </p>
-          <Link
-            className="btn primary mt-6"
-            href="/equipment"
-          >
+          <Link className="btn primary mt-6" href="/equipment">
             Browse equipment
           </Link>
         </div>
@@ -57,6 +57,12 @@ export async function Home() {
           </p>
         )}
       </section>
+
+      <TrendingProducts />
+
+      <FeaturedCreators />
+
+      <WhyChoosePixelMart />
     </main>
   )
 }
