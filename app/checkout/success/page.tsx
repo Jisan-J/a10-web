@@ -24,7 +24,7 @@ export default async function CheckoutSuccessPage({
     return (
     <CheckoutSuccessMessage
       sessionId={session_id}
-      requiresBooking={Boolean(metadata?.equipmentId)}
+      requiresPurchase={Boolean(metadata?.equipmentId)}
       customerEmail={customer_details?.email}
     />
     )

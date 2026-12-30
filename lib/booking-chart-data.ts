@@ -20,11 +20,19 @@ export function getBookingChartData(
   })
 
   for (const booking of bookings) {
-    if (booking.payment?.status?.toLowerCase() !== "paid") {
+    const paymentStatus = booking.payment?.status?.toLowerCase()
+    if (
+      paymentStatus !== "paid" &&
+      paymentStatus !== "complete" &&
+      paymentStatus !== "completed" &&
+      paymentStatus !== "succeeded"
+    ) {
       continue
     }
 
-    const date = new Date(booking.createdAt || booking.startDate)
+    const date = new Date(
+      booking.createdAt || booking.purchaseDate || booking.startDate || ""
+    )
     if (Number.isNaN(date.getTime())) {
       continue
     }

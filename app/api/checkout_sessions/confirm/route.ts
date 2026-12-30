@@ -2,7 +2,6 @@
 import { NextResponse } from "next/server";
 
 import { getSession } from "@/lib/core/server";
-import { isPendingBookingDetails } from "@/lib/checkout-booking";
 import { checkoutVerify } from "@/lib/action/payment";
 
 export async function POST(request: Request) {
@@ -14,11 +13,10 @@ export async function POST(request: Request) {
       body === null ||
       !("sessionId" in body) ||
       typeof body.sessionId !== "string" ||
-      !("booking" in body) ||
-      !isPendingBookingDetails(body.booking)
+      !body.sessionId
     ) {
       return NextResponse.json(
-        { error: "Valid payment and booking details are required." },
+        { error: "A valid payment session is required." },
         { status: 400 }
       );
     }
@@ -34,10 +32,7 @@ export async function POST(request: Request) {
     }
 
     // Backend verifies Stripe payment
-    const result = await checkoutVerify(
-      body.sessionId,
-      body.booking
-    );
+    const result = await checkoutVerify(body.sessionId);
 
     return NextResponse.json(result);
 

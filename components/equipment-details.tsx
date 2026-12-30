@@ -11,9 +11,7 @@ import { Button } from "@/components/ui/button";
 import { Card, CardContent } from "@/components/ui/card";
 
 import {
-    MapPin,
     Mail,
-    Phone,
     ShieldCheck,
     ArrowRight,
 } from "lucide-react";
@@ -23,7 +21,10 @@ const EquipmentDetails = async ({
 }: {
     equipment: EquipmentDataType;
 }) => {
-    const isAvailable = equipment.status === "approved";
+    const isAvailable =
+        equipment.status === "approved" &&
+        (equipment.availableQuantity ?? 1) > 0;
+    const price = equipment.discountPrice ?? equipment.price;
 
     return (
         <section className="equipment-detail-page min-h-screen py-10 [&]:[background:transparent] [&_[data-slot=card]]:[border-color:#e0d8ff42] [&_[data-slot=card]]:[background:radial-gradient(120%_90%_at_0%_0%,#a56eff25,transparent_58%),radial-gradient(100%_90%_at_100%_100%,#e879f918,transparent_62%),linear-gradient(145deg,#302a49d9_0%,#1d1b32df_56%,#151b2bd9_100%)] [&_[data-slot=card]]:[box-shadow:inset_0_1px_0_#ffffff20,0_20px_52px_#05061170] [&_[data-slot=card]]:[backdrop-filter:blur(24px)_saturate(165%)] [&_.equipment-booking-card[data-slot=card]]:[border-color:#d6b7ff5c] [&_.equipment-booking-card[data-slot=card]]:[background:radial-gradient(125%_85%_at_0%_0%,#a56eff38,transparent_60%),radial-gradient(100%_90%_at_100%_100%,#e879f921,transparent_62%),linear-gradient(145deg,#302744ed,#19182ceF_60%,#171a2beF)] [&_.equipment-booking-card[data-slot=card]]:[box-shadow:inset_0_1px_0_#ffffff24,0_22px_58px_#05061180] [&_.equipment-detail-tile]:[border:1px_solid_#e0d8ff27] [&_.equipment-detail-tile]:[background:radial-gradient(110%_100%_at_0%_0%,#a56eff17,transparent_65%),linear-gradient(145deg,#28243cb8,#171a2bb8)] [&_.equipment-detail-tile]:[box-shadow:inset_0_1px_0_#ffffff0f] [&_.equipment-detail-tile]:[backdrop-filter:blur(16px)_saturate(145%)] [&_.equipment-booking-note]:[border:1px_solid_#e0d8ff27] [&_.equipment-booking-note]:[background:radial-gradient(110%_100%_at_0%_0%,#a56eff17,transparent_65%),linear-gradient(145deg,#28243cb8,#171a2bb8)] [&_.equipment-booking-note]:[box-shadow:inset_0_1px_0_#ffffff0f] [&_.equipment-booking-note]:[backdrop-filter:blur(16px)_saturate(145%)] [&_[data-slot=input]]:[border-color:#d8c6ff3b] [&_[data-slot=input]]:[background:#0f1020a8] [&_[data-slot=input]]:[box-shadow:inset_0_1px_0_#ffffff0a] [&_[data-slot=textarea]]:[border-color:#d8c6ff3b] [&_[data-slot=textarea]]:[background:#0f1020a8] [&_[data-slot=textarea]]:[box-shadow:inset_0_1px_0_#ffffff0a] [&_.equipment-request-button]:[border:1px_solid_#d5b5ff72] [&_.equipment-request-button]:[background:linear-gradient(110deg,#8b5cf6e8,#a855f7db_58%,#c05b9be0)] [&_.equipment-request-button]:[box-shadow:inset_0_1px_0_#ffffff32,0_8px_24px_#7545c54a] [&_.equipment-request-button]:[transition:filter_.2s,box-shadow_.2s] [&_.equipment-request-button:hover:not(:disabled)]:[filter:brightness(1.12)] [&_.equipment-request-button:hover:not(:disabled)]:[box-shadow:inset_0_1px_0_#ffffff38,0_10px_28px_#7545c56b]">
@@ -34,7 +35,7 @@ const EquipmentDetails = async ({
                     <EquipmentBackButton />
                 </div>
 
-                <div className="flex justify-center">
+                <div className="grid items-start gap-6 lg:grid-cols-[minmax(0,1fr)_380px]">
 
                     {/* LEFT SIDE - EQUIPMENT DETAILS */}
 
@@ -81,7 +82,7 @@ const EquipmentDetails = async ({
                                 </Badge>
 
                                 <Badge className="bg-[#a855f7]/10 text-[#e9d5ff] border border-[#d8b4fe]/20">
-                                    {equipment.fileType} Rental
+                                    {equipment.fileType} Product
                                 </Badge>
 
                             </div>
@@ -101,7 +102,7 @@ const EquipmentDetails = async ({
                             <div className="space-y-4">
 
                                 <h2 className="text-lg font-bold text-white">
-                                    Equipment Specifications
+                                    Product Details
                                 </h2>
 
                                 <div className="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-3 gap-3">
@@ -136,15 +137,11 @@ const EquipmentDetails = async ({
                                     {/* Rental Price */}
                                     <div className="rounded-xl p-4 ">
                                         <p className="text-[11px] uppercase tracking-wider text-[#A1A1AA]">
-                                            Product Rate
+                                            Product Price
                                         </p>
 
                                         <div className="text-2xl font-extrabold ">
-                                            ${equipment?.price}
-                                            <div className="w-full flex justify-center  my-5">
-
-                                                <Button className="w-full font-extrabold text-white!">Buy</Button>
-                                            </div>
+                                            ${price.toFixed(2)}
                                         </div>
                                     </div>
 
@@ -168,7 +165,7 @@ const EquipmentDetails = async ({
                             <div className="space-y-4">
 
                                 <h2 className="text-lg font-bold text-white">
-                                    Owner Information
+                                    Seller Information
                                 </h2>
 
                                 <div className="equipment-detail-tile flex flex-col sm:flex-row sm:items-center justify-between gap-4 rounded-xl p-4">
@@ -231,13 +228,11 @@ const EquipmentDetails = async ({
 
 
 
-                    {/* RIGHT SIDE - RENTAL BOOKING */}
-                    {/*    <div className="lg:col-span-1">
+                    <div className="lg:col-span-1">
                         <EquipmentBookingPanel
                             equipment={equipment}
                         />
                     </div>
- */}
                 </div>
 
             </div>

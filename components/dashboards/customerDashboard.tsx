@@ -84,7 +84,7 @@ export default async function CustomerDashboard() {
                         </h1>
 
                         <p className="text-[#A1A1AA] mt-3 text-base md:text-lg">
-                            Track your rentals, saved equipment, and account details.
+                            Track your purchases, saved items, and account details.
                         </p>
                     </div>
 
@@ -119,7 +119,7 @@ export default async function CustomerDashboard() {
               hover:bg-white/5 border-[#d5d0ff28]"
                         >
                             <FiShoppingCart size={21} />
-                            My Rentals
+                            My Purchases
                         </TabsTrigger>
 
                         <TabsTrigger
@@ -218,21 +218,23 @@ export default async function CustomerDashboard() {
                                                         </Badge>
 
                                                         <Badge className="bg-purple-500/10 text-purple-200 border border-purple-400/20">
-                                                            {booking?.rentalType || "N/A"}
+                                                            {booking?.purchaseType || booking?.rentalType || "Rental"}
                                                         </Badge>
 
                                                     </div>
 
-                                                    {/* Booking Dates */}
+                                                    {/* Purchase or rental dates */}
                                                     <p className="text-sm text-[#A1A1AA]">
-                                                        Rental Period: {booking?.startDate || "N/A"} - {booking?.endDate || "N/A"}
+                                                        {booking?.purchaseDate
+                                                            ? `Purchased: ${new Date(booking.purchaseDate).toLocaleDateString()}`
+                                                            : `Rental Period: ${booking?.startDate || "N/A"} - ${booking?.endDate || "N/A"}`}
                                                     </p>
 
                                                     {/* Price and Quantity */}
                                                     <div className="flex flex-wrap items-center gap-x-4 gap-y-2 text-sm">
 
                                                         <p className="font-semibold text-[#d8b4fe]">
-                                                            ৳{booking?.totalPrice?.toLocaleString?.() || "0"}
+                                                            {booking?.currency?.toLowerCase() === "usd" ? "$" : "৳"}{booking?.totalPrice?.toLocaleString?.() || "0"}
                                                             <span className="text-xs text-[#A1A1AA] font-normal">
                                                                 {" "}Total Price
                                                             </span>
@@ -248,7 +250,7 @@ export default async function CustomerDashboard() {
 
                                                     {/* Owner */}
                                                     <p className="text-xs text-[#A1A1AA]">
-                                                        Owner: {booking?.owner?.name || "Unknown"}
+                                                        Seller: {booking?.owner?.name || "Unknown"}
                                                     </p>
 
                                                     <p className="text-xs font-semibold text-purple-300">
@@ -287,7 +289,7 @@ export default async function CustomerDashboard() {
 
                                     <div className="glass text-center py-16 rounded-2xl [&]:[border:1px_solid_#d9ceff2e] [&]:[border-radius:14px] [&]:[background:radial-gradient(125%_90%_at_0%_0%,#a56eff20,transparent_58%),radial-gradient(105%_90%_at_100%_100%,#e879f914,transparent_62%),linear-gradient(145deg,#282541b8_0%,#171725b8_54%,#121a27c2_100%)] [&]:[box-shadow:inset_0_1px_0_#ffffff16,0_16px_42px_#05061145] [&]:[backdrop-filter:blur(22px)_saturate(155%)] [&[data-slot=card]]:[padding-block:0] [&[data-slot=card]]:[gap:0] [&.padded[data-slot=card]]:[padding:clamp(16px,3vw,30px)] [&.info-card[data-slot=card]]:[padding:18px] [&.metric[data-slot=card]]:[padding:15px] [&.metric[data-slot=card]]:[gap:12px] [&.metric[data-slot=card]]:[flex-direction:row] [&.filters[data-slot=card]]:[padding:15px] [&.filters[data-slot=card]]:[gap:12px] [&.filters[data-slot=card]]:[display:grid] [&:not(.catalog-filter-card)]:[border-color:#e0d8ff3b] [&:not(.catalog-filter-card)]:[background:radial-gradient(125%_90%_at_0%_0%,#a56eff29,transparent_58%),radial-gradient(105%_90%_at_100%_100%,#e879f91c,transparent_62%),linear-gradient(145deg,#393253a8_0%,#202139a8_54%,#142333b8_100%)] [&:not(.catalog-filter-card)]:[box-shadow:inset_0_1px_0_#ffffff24,inset_0_-1px_0_#ffffff08,0_16px_42px_#05061150] [&:not(.catalog-filter-card)]:[backdrop-filter:blur(24px)_saturate(170%)] [&.category-card:hover]:[border-color:#bca2ff9c] [&.category-card:hover]:[background:radial-gradient(120%_90%_at_0%_0%,#b77bff42,transparent_58%),radial-gradient(100%_90%_at_100%_100%,#e879f925,transparent_62%),linear-gradient(145deg,#45365fb8,#1c263bb8)] [&.category-card]:[white-space:normal] [&.category-card]:[height:auto]">
                                         <p className="text-[#A1A1AA]">
-                                            No bookings found.
+                                            No purchases found.
                                         </p>
                                     </div>
 

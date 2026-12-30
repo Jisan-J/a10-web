@@ -4,11 +4,6 @@ import { useEffect, useRef, useState } from "react"
 import Link from "next/link"
 import { AlertCircle, ArrowRight, Check, Home, LoaderCircle } from "lucide-react"
 
-import {
-  isPendingBookingDetails,
-  PENDING_BOOKING_STORAGE_KEY,
-} from "@/lib/checkout-booking"
-
 function CheckoutActions() {
   return (
     <div className="mt-8 flex flex-col justify-center gap-3 sm:flex-row">
@@ -20,10 +15,10 @@ function CheckoutActions() {
         Back to home
       </Link>
       <Link
-        href="/dashboards/customer/"
+        href="/dashboards/customer"
         className="inline-flex min-h-12 items-center justify-center gap-2 rounded-xl border border-purple-300/30 bg-gradient-to-r from-violet-600 to-fuchsia-600 px-5 font-bold text-white shadow-[inset_0_1px_0_#ffffff30,0_8px_24px_#7545c54a] transition hover:brightness-110"
       >
-        View my rentals
+        View my purchases
         <ArrowRight className="size-4" aria-hidden="true" />
       </Link>
     </div>
@@ -32,50 +27,30 @@ function CheckoutActions() {
 
 export function CheckoutSuccessMessage({
   sessionId,
-  requiresBooking,
+  requiresPurchase,
   customerEmail,
 }: {
   sessionId: string
-  requiresBooking: boolean
+  requiresPurchase: boolean
   customerEmail?: string | null
 }) {
   const confirmedSession = useRef<string | null>(null)
   const [status, setStatus] = useState<"pending" | "complete" | "error">(
-    requiresBooking ? "pending" : "complete",
+    requiresPurchase ? "pending" : "complete",
   )
   const [errorMessage, setErrorMessage] = useState("")
 
   useEffect(() => {
-    if (!requiresBooking || confirmedSession.current === sessionId) return
+    if (!requiresPurchase || confirmedSession.current === sessionId) return
     confirmedSession.current = sessionId
 
-    const confirmBooking = async () => {
-      const savedDetails = sessionStorage.getItem(PENDING_BOOKING_STORAGE_KEY)
-
-      if (!savedDetails) {
-        throw new Error(
-          "Payment succeeded, but the saved booking details could not be found.",
-        )
-      }
-
-      let booking: unknown
-      try {
-        booking = JSON.parse(savedDetails)
-      } catch (error) {
-        console.error("Could not read the pending booking details", error)
-        throw new Error("The saved booking details could not be read.")
-      }
-
-      if (!isPendingBookingDetails(booking)) {
-        throw new Error("The saved booking details are incomplete.")
-      }
-
+    const confirmPurchase = async () => {
       const response = await fetch("/api/checkout_sessions/confirm", {
         method: "POST",
         headers: {
           "Content-Type": "application/json",
         },
-        body: JSON.stringify({ sessionId, booking }),
+        body: JSON.stringify({ sessionId }),
       })
       const result: unknown = await response.json()
 
@@ -86,22 +61,21 @@ export function CheckoutSuccessMessage({
           "error" in result &&
           typeof result.error === "string"
             ? result.error
-            : "Could not confirm the booking."
+            : "Could not confirm the purchase."
         throw new Error(message)
       }
 
-      sessionStorage.removeItem(PENDING_BOOKING_STORAGE_KEY)
       setStatus("complete")
     }
 
-    void confirmBooking().catch((error: unknown) => {
+    void confirmPurchase().catch((error: unknown) => {
       console.error("Booking confirmation failed after payment", error)
       setErrorMessage(
-        error instanceof Error ? error.message : "Could not confirm booking.",
+        error instanceof Error ? error.message : "Could not confirm purchase.",
       )
       setStatus("error")
     })
-  }, [requiresBooking, sessionId])
+  }, [requiresPurchase, sessionId])
 
   if (status === "pending") {
     return (
@@ -116,10 +90,10 @@ export function CheckoutSuccessMessage({
             aria-hidden="true"
           />
           <h1 className="text-2xl font-bold text-white sm:text-3xl">
-            Confirming your rental
+            Confirming your purchase
           </h1>
           <p className="mx-auto mt-3 max-w-md text-sm leading-6 text-[#c8c4d8] sm:text-base">
-            Your payment was received. We&apos;re finishing the booking now.
+            Your payment was received. We&apos;re saving your purchase now.
           </p>
         </section>
       </main>
@@ -141,14 +115,14 @@ export function CheckoutSuccessMessage({
             Payment received
           </p>
           <h1 className="mt-3 text-2xl font-bold text-white sm:text-3xl">
-            Your booking needs attention
+            Your purchase needs attention
           </h1>
           <p className="mx-auto mt-3 max-w-md text-sm leading-6 text-[#c8c4d8] sm:text-base">
             {errorMessage}
           </p>
           <p className="mx-auto mt-2 max-w-md text-sm leading-6 text-[#c8c4d8] sm:text-base">
-            Your payment succeeded, but we couldn&apos;t finish confirming the
-            rental. Please contact support so we can help.
+            Your payment succeeded, but we couldn&apos;t finish saving the
+            purchase. Please contact support so we can help.
           </p>
           <CheckoutActions />
         </section>
@@ -176,14 +150,14 @@ export function CheckoutSuccessMessage({
           You&apos;re all set!
         </h1>
         <p className="mx-auto mt-4 max-w-lg text-sm leading-7 text-[#d3cfe0] sm:text-base">
-          Your rental is confirmed.{" "}
+          Your purchase is confirmed.{" "}
           {customerEmail ? (
             <>
               We&apos;ll send the confirmation details to{" "}
               <span className="font-semibold text-white">{customerEmail}</span>.
             </>
           ) : (
-            "You can review your rental details from your rentals page."
+            "You can review your purchase from your dashboard."
           )}
         </p>
         <CheckoutActions />

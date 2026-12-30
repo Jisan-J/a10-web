@@ -1,327 +1,77 @@
-
 "use client"
 
 import { useRouter } from "next/navigation"
-import { useState } from "react"
-import {
-  CalendarDays,
-  Minus,
-  Package,
-  Plus,
-  ShieldCheck,
-  Zap,
-} from "lucide-react"
+import { ShoppingBag, ShieldCheck } from "lucide-react"
 
-import { Badge } from "@/components/ui/badge"
 import { Button } from "@/components/ui/button"
 import { Card, CardContent } from "@/components/ui/card"
-import { Input } from "@/components/ui/input"
-import { Textarea } from "@/components/ui/textarea"
 import { useSession } from "@/lib/auth-client"
 import type { EquipmentDataType } from "@/lib/eqtype"
-import {
-  PENDING_BOOKING_STORAGE_KEY,
-  type PendingBookingDetails,
-} from "@/lib/checkout-booking"
 
 export function EquipmentBookingPanel({
   equipment,
 }: {
   equipment: EquipmentDataType
-}){
-  const [quantity, setQuantity] = useState(1)
+}) {
   const router = useRouter()
   const { data: session, isPending } = useSession()
+  const isAvailable =
+    equipment.status === "approved" &&
+    (equipment.availableQuantity === undefined ||
+      equipment.availableQuantity > 0)
 
-  const isAvailable = equipment.status === "approved"
-  const maxQuantity = Math.max(1, equipment.availableQuantity)
+  const handleBuy = () => {
+    if (isPending) return
 
-  const totalPrice = equipment.rentalPrice * quantity
-
-  const rentalPeriod = {
-    Hourly: "hour",
-    Daily: "day",
-    Weekly: "week",
-    Monthly: "month",
-  }[equipment.rentalType]
-
-  const updateQuantity = (value: number) => {
-    if (!Number.isFinite(value)) return
-
-    setQuantity(Math.min(Math.max(Math.floor(value), 1), maxQuantity))
-  }
-
-
-const handleBooking = async (
-  event: React.FormEvent<HTMLFormElement>
-) => {
-  event.preventDefault()
-
-  if (isPending) return
-
-  if (!session?.user) {
-    router.push(
-      `/login?callbackURL=${encodeURIComponent(`/equipment/${equipment._id}`)}`,
-    )
-    return
-  }
-
-  try {
-    const form = event.currentTarget
-    const formData = new FormData(form)
-
-    const data = Object.fromEntries(formData.entries())
-
-    const pendingBooking: PendingBookingDetails = {
-      startDate: String(data.startDate ?? ""),
-      endDate: String(data.endDate ?? ""),
-      phone: String(data.phone ?? ""),
-      deliveryAddress: String(data.deliveryAddress ?? ""),
-      specialInstructions: String(data.specialInstructions ?? ""),
+    if (!session?.user) {
+      router.push(
+        `/login?callbackURL=${encodeURIComponent(`/equipment/${equipment._id}`)}`,
+      )
+      return
     }
 
-    sessionStorage.setItem(
-      PENDING_BOOKING_STORAGE_KEY,
-      JSON.stringify(pendingBooking),
-    )
     const checkoutParams = new URLSearchParams({
       equipmentId: equipment._id,
-      quantity: String(quantity),
+      quantity: "1",
     })
     router.push(`/checkout?${checkoutParams.toString()}`)
-  } catch (error) {
-    console.error(error)
   }
-}
-
 
   return (
-    <Card className="equipment-booking-card lg:sticky lg:top-24 rounded-2xl overflow-hidden">
-      <CardContent className="p-5 sm:p-6 space-y-5">
-
-        <div className="flex items-center justify-between gap-2">
-          <div>
-            <p className="text-2xl font-extrabold text-[#d8b4fe]">
-              ৳{totalPrice.toLocaleString("en-BD")}
+    <Card className="equipment-booking-card lg:sticky lg:top-24 overflow-hidden rounded-2xl">
+      <CardContent className="space-y-5 p-5 sm:p-6">
+        <div>
+          <p className="text-xs text-[#A1A1AA]">One-time purchase</p>
+          <p className="mt-1 text-3xl font-extrabold text-[#d8b4fe]">
+            ${(equipment.discountPrice ?? equipment.price).toFixed(2)}
+          </p>
+          {equipment.discountPrice !== null && (
+            <p className="text-sm text-[#A1A1AA] line-through">
+              ${equipment.price.toFixed(2)}
             </p>
-            <p className="text-xs text-[#A1A1AA]">
-              Total for {quantity}{" "}
-              {quantity === 1 ? "unit" : "units"}{" "}
-              per {rentalPeriod}
-            </p>
-          </div>
-
-          <Badge className="bg-emerald-500/10 text-emerald-300 border border-emerald-400/20">
-            <Zap size={12} className="mr-1" />
-            Rent Now
-          </Badge>
+          )}
         </div>
 
         <div className="equipment-booking-note flex items-start gap-2 rounded-xl p-3">
-          <ShieldCheck size={17} className="text-purple-300 shrink-0 mt-0.5" />
+          <ShieldCheck
+            size={17}
+            className="mt-0.5 shrink-0 text-purple-300"
+          />
           <p className="text-xs leading-5 text-purple-200">
-            Complete the rental information to request this equipment.
+            Buy securely with Stripe. Your purchase will be saved to your
+            account after payment.
           </p>
         </div>
 
-        <form onSubmit={handleBooking} className="space-y-5">
-
-          <div className="space-y-4">
-
-            {/* Rental Start Date */}
-            <div className="space-y-2">
-              <label className="text-sm font-semibold text-white flex items-center gap-2">
-                <CalendarDays size={15} className="text-[#d8b4fe]" />
-                Rental Start Date
-              </label>
-
-              <Input
-                type="date"
-                name="startDate"
-                min={new Date().toISOString().split("T")[0]}
-                required
-                className="bg-[#09090B]/70 border-white/15 text-white scheme-dark"
-              />
-            </div>
-
-            {/* Rental End Date */}
-            <div className="space-y-2">
-              <label className="text-sm font-semibold text-white flex items-center gap-2">
-                <CalendarDays size={15} className="text-[#d8b4fe]" />
-                Rental End Date
-              </label>
-
-              <Input
-                type="date"
-                name="endDate"
-                min={new Date().toISOString().split("T")[0]}
-                required
-                className="bg-[#09090B]/70 border-white/15 text-white scheme-dark"
-              />
-            </div>
-
-            {/* Quantity */}
-            <div className="space-y-2">
-              <label
-                htmlFor="equipment-quantity"
-                className="text-sm font-semibold text-white flex items-center gap-2"
-              >
-                <Package size={15} className="text-[#d8b4fe]" />
-                Quantity (Max: {equipment.availableQuantity})
-              </label>
-
-              <div className="flex items-center gap-2">
-                <Button
-                  type="button"
-                  variant="outline"
-                  size="icon"
-                  aria-label="Decrease quantity"
-                  disabled={!isAvailable || quantity <= 1}
-                  onClick={() => updateQuantity(quantity - 1)}
-                  className="size-11 shrink-0"
-                >
-                  <Minus aria-hidden="true" />
-                </Button>
-
-                <Input
-                  id="equipment-quantity"
-                  name="quantity"
-                  type="number"
-                  min={1}
-                  max={equipment.availableQuantity}
-                  step={1}
-                  value={quantity}
-                  disabled={!isAvailable || equipment.availableQuantity < 1}
-                  onChange={(event) =>
-                    updateQuantity(event.currentTarget.valueAsNumber)
-                  }
-                  className="bg-[#09090B]/70 border-white/15 text-center text-white"
-                />
-
-                <Button
-                  type="button"
-                  variant="outline"
-                  size="icon"
-                  aria-label="Increase quantity"
-                  disabled={
-                    !isAvailable || quantity >= equipment.availableQuantity
-                  }
-                  onClick={() => updateQuantity(quantity + 1)}
-                  className="size-11 shrink-0"
-                >
-                  <Plus aria-hidden="true" />
-                </Button>
-              </div>
-            </div>
-
-            {/* Contact Phone */}
-            <div className="space-y-2">
-              <label
-                htmlFor="equipment-contact-phone"
-                className="text-sm font-semibold text-white"
-              >
-                Contact Phone
-              </label>
-
-              <Input
-                id="equipment-contact-phone"
-                name="phone"
-                type="tel"
-                placeholder="Enter your phone number"
-                required
-                className="bg-[#09090B]/70 border-white/15 text-white placeholder:text-[#71717A]"
-              />
-            </div>
-
-            {/* Delivery Address */}
-            <div className="space-y-2">
-              <label
-                htmlFor="equipment-delivery-address"
-                className="text-sm font-semibold text-white"
-              >
-                Delivery Address
-              </label>
-
-              <Textarea
-                id="equipment-delivery-address"
-                name="deliveryAddress"
-                placeholder="Enter your delivery address..."
-                rows={2}
-                maxLength={500}
-                required
-                className="bg-[#09090B]/70 border-white/15 text-white resize-none placeholder:text-[#71717A]"
-              />
-            </div>
-
-            {/* Special Instructions */}
-            <div className="space-y-2">
-              <label
-                htmlFor="equipment-special-instructions"
-                className="text-sm font-semibold text-white"
-              >
-                Special Instructions (Optional)
-              </label>
-
-              <Textarea
-                id="equipment-special-instructions"
-                name="specialInstructions"
-                placeholder="Delivery instructions, operator needed, etc."
-                rows={3}
-                maxLength={500}
-                className="bg-[#09090B]/70 border-white/15 text-white resize-none placeholder:text-[#71717A]"
-              />
-            </div>
-
-          </div>
-
-          {/* Price Summary */}
-          <div className="equipment-detail-tile equipment-price-summary rounded-xl p-4 space-y-3">
-
-            <div className="flex items-center justify-between text-sm">
-              <span className="text-[#A1A1AA]">Rental Rate</span>
-              <span className="text-white font-medium">
-                ৳{equipment.rentalPrice.toLocaleString("en-BD")} /{" "}
-                {equipment.rentalType}
-              </span>
-            </div>
-
-            <div className="flex items-center justify-between text-sm">
-              <span className="text-[#A1A1AA]">Quantity</span>
-              <span className="text-white font-medium">
-                {quantity} {quantity === 1 ? "unit" : "units"}
-              </span>
-            </div>
-
-            <div className="border-t border-white/10" />
-
-            <div className="flex items-center justify-between">
-              <span className="font-bold text-white">
-                Total per {rentalPeriod}
-              </span>
-              <span className="text-xl font-extrabold text-[#d8b4fe]">
-                ৳{totalPrice.toLocaleString("en-BD")}
-              </span>
-            </div>
-
-          </div>
-
-          {/* Booking Button */}
-          <Button
-            type="submit"
-            disabled={!isAvailable || equipment.availableQuantity <= 0}
-            className="equipment-request-button w-full h-12 rounded-xl text-white font-bold disabled:opacity-50"
-          >
-            <CalendarDays size={17} className="mr-2" />
-            Booking now
-          </Button>
-
-        </form>
-
-        <p className="text-center text-xs text-[#A1A1AA]">
-          <ShieldCheck size={13} className="inline mr-1 text-emerald-400" />
-          Secure equipment rental experience
-        </p>
-
+        <Button
+          type="button"
+          onClick={handleBuy}
+          disabled={!isAvailable || isPending}
+          className="equipment-request-button h-12 w-full rounded-xl font-bold text-white disabled:opacity-50"
+        >
+          <ShoppingBag size={17} className="mr-2" />
+          Buy now
+        </Button>
       </CardContent>
     </Card>
   )

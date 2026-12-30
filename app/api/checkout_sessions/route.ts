@@ -1,7 +1,6 @@
 import { NextResponse } from "next/server"
 
 import { getSingleEquipment } from "@/lib/api/equipments"
-import { bdtToUsdCents } from "@/lib/checkout-pricing"
 import { getSession } from "@/lib/core/server"
 import { stripe } from "@/lib/stripe"
 
@@ -31,7 +30,9 @@ export async function POST(request: Request) {
     if (
       !Number.isInteger(quantity) ||
       quantity < 1 ||
-      quantity > equipment.availableQuantity
+      (equipment.availableQuantity !== undefined &&
+        (!Number.isInteger(equipment.availableQuantity) ||
+          quantity > equipment.availableQuantity))
     ) {
       return NextResponse.json(
         { error: "Please provide an available equipment quantity." },
@@ -46,36 +47,12 @@ export async function POST(request: Request) {
       )
     }
 
-    const startDate = formData.get("startDate")
-    const endDate = formData.get("endDate")
-    const phone = formData.get("phone")
-    const deliveryAddress = formData.get("deliveryAddress")
-    const specialInstructions = formData.get("specialInstructions")
-
-    if (
-      typeof startDate !== "string" ||
-      typeof endDate !== "string" ||
-      typeof phone !== "string" ||
-      typeof deliveryAddress !== "string" ||
-      typeof specialInstructions !== "string" ||
-      !startDate ||
-      !endDate ||
-      !phone ||
-      !deliveryAddress ||
-      phone.length > 500 ||
-      deliveryAddress.length > 500 ||
-      specialInstructions.length > 500
-    ) {
+    const unitAmount = Math.round(
+      (equipment.discountPrice ?? equipment.price) * 100
+    )
+    if (!Number.isFinite(unitAmount) || unitAmount < 50) {
       return NextResponse.json(
-        { error: "Please provide valid booking details." },
-        { status: 400 }
-      )
-    }
-
-    const unitAmount = bdtToUsdCents(equipment.rentalPrice)
-    if (unitAmount < 50) {
-      return NextResponse.json(
-        { error: "The converted rental price is below Stripe’s minimum charge." },
+        { error: "The equipment price is below Stripe’s minimum charge." },
         { status: 400 }
       )
     }
@@ -98,7 +75,16 @@ export async function POST(request: Request) {
       customer_email: userSession.user.email,
       metadata: {
         equipmentId: equipment._id,
+        equipmentName: equipment.name,
+        equipmentCategory: equipment.category,
         quantity: String(quantity),
+        customerId: userSession.user.id,
+        customerName: userSession.user.name || "",
+        customerEmail: userSession.user.email,
+        customerImage: userSession.user.image || "",
+        ownerName: equipment.seller.name,
+        ownerEmail: equipment.seller.email,
+        ownerImage: equipment.seller.image || "",
       },
       success_url: `${origin}/checkout/success?session_id={CHECKOUT_SESSION_ID}`,
       cancel_url: `${origin}/checkout?canceled=true&equipmentId=${encodeURIComponent(equipment._id)}&quantity=${quantity}`,

@@ -28,14 +28,23 @@ const Allequipment = async ({
         new Set(allRentals.map((equipment) => equipment.category).filter(Boolean)),
     ).sort((a, b) => a.localeCompare(b));
     const rentalTypes = Array.from(
-        new Set(allRentals.map((equipment) => equipment.rentalType).filter(Boolean)),
+        new Set(
+            allRentals
+                .map((equipment) => equipment.rentalType ?? equipment.fileType)
+                .filter((value): value is string => Boolean(value)),
+        ),
     ).sort((a, b) => a.localeCompare(b));
     const search = params.search?.trim().toLowerCase();
 
     const rentals = allRentals.filter((equipment) => {
+        const price =
+            equipment.rentalPrice ??
+            equipment.discountPrice ??
+            equipment.price;
         const ownerMatches =
             !ownerEmail ||
-            equipment.owner?.email?.toLowerCase() === ownerEmail;
+            (equipment.owner?.email ?? equipment.seller?.email)?.toLowerCase() ===
+                ownerEmail;
         const categoryMatches =
             !params.category || equipment.category === params.category;
         const rentalTypeMatches =
@@ -44,23 +53,23 @@ const Allequipment = async ({
             !params.price ||
             params.price === "all" ||
             (params.price === "0-5k" &&
-                equipment.rentalPrice >= 0 &&
-                equipment.rentalPrice <= 5000) ||
+                price >= 0 &&
+                price <= 5000) ||
             (params.price === "5k-10k" &&
-                equipment.rentalPrice > 5000 &&
-                equipment.rentalPrice <= 10000) ||
+                price > 5000 &&
+                price <= 10000) ||
             (params.price === "10k-20k" &&
-                equipment.rentalPrice > 10000 &&
-                equipment.rentalPrice <= 20000) ||
-            (params.price === "20k+" && equipment.rentalPrice > 20000) ||
+                price > 10000 &&
+                price <= 20000) ||
+            (params.price === "20k+" && price > 20000) ||
             !["0-5k", "5k-10k", "10k-20k", "20k+"].includes(params.price);
         const availabilityMatches =
             !params.availability ||
             params.availability === "all" ||
             (params.availability === "available" &&
-                equipment.availableQuantity > 0) ||
+                (equipment.availableQuantity ?? 1) > 0) ||
             (params.availability === "unavailable" &&
-                equipment.availableQuantity <= 0);
+                (equipment.availableQuantity ?? 1) <= 0);
         const searchMatches =
             !search ||
             [equipment.name, equipment.category, equipment.location].some(
@@ -79,10 +88,16 @@ const Allequipment = async ({
     const sort = params.sort || "recent";
     rentals.sort((a, b) => {
         if (sort === "low-to-high") {
-            return a.rentalPrice - b.rentalPrice;
+            return (
+                (a.rentalPrice ?? a.discountPrice ?? a.price) -
+                (b.rentalPrice ?? b.discountPrice ?? b.price)
+            );
         }
         if (sort === "high-to-low") {
-            return b.rentalPrice - a.rentalPrice;
+            return (
+                (b.rentalPrice ?? b.discountPrice ?? b.price) -
+                (a.rentalPrice ?? a.discountPrice ?? a.price)
+            );
         }
         return String(b._id).localeCompare(String(a._id));
     });

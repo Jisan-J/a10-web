@@ -260,21 +260,23 @@ export default async function AdminDashboard() {
                                                         </Badge>
 
                                                         <Badge className="bg-purple-500/10 text-purple-200 border border-purple-400/20">
-                                                            {booking?.rentalType || "N/A"}
+                                                            {booking?.purchaseType || booking?.rentalType || "Rental"}
                                                         </Badge>
 
                                                     </div>
 
                                                     {/* Booking Dates */}
                                                     <p className="text-sm text-[#A1A1AA]">
-                                                        Rental Period: {booking?.startDate || "N/A"} - {booking?.endDate || "N/A"}
+                                                        {booking?.purchaseDate
+                                                            ? `Purchased: ${new Date(booking.purchaseDate).toLocaleDateString()}`
+                                                            : `Rental Period: ${booking?.startDate || "N/A"} - ${booking?.endDate || "N/A"}`}
                                                     </p>
 
                                                     {/* Price and Quantity */}
                                                     <div className="flex flex-wrap items-center gap-x-4 gap-y-2 text-sm">
 
                                                         <p className="font-semibold text-[#d8b4fe]">
-                                                            ৳{booking?.totalPrice?.toLocaleString?.() || "0"}
+                                                            {booking?.currency?.toLowerCase() === "usd" ? "$" : "৳"}{booking?.totalPrice?.toLocaleString?.() || "0"}
                                                             <span className="text-xs text-[#A1A1AA] font-normal">
                                                                 {" "}Total Price
                                                             </span>
@@ -290,7 +292,7 @@ export default async function AdminDashboard() {
 
                                                     {/* Owner */}
                                                     <p className="text-xs text-[#A1A1AA]">
-                                                        Owner: {booking?.owner?.name || "Unknown"}
+                                                        Seller: {booking?.owner?.name || "Unknown"}
                                                     </p>
 
                                                     <p className="text-xs font-semibold text-purple-300">
@@ -358,7 +360,7 @@ export default async function AdminDashboard() {
                                                 {/* Equipment Image */}
                                                 <div className="relative w-full h-44 sm:w-20 sm:h-20 shrink-0 overflow-hidden rounded-xl">
                                                     <Image
-                                                        src={rental?.image || "/images/gear-0.webp"}
+                                                        src={rental?.thumbnail || rental?.image || "/images/gear-0.webp"}
                                                         alt={rental?.name || "Equipment"}
                                                         fill
                                                         sizes="80px"
@@ -395,9 +397,9 @@ export default async function AdminDashboard() {
                                                     <div className="flex flex-wrap items-center gap-x-4 gap-y-2 text-sm">
 
                                                         <p className="font-semibold text-[#d8b4fe]">
-                                                            ৳{rental?.rentalPrice?.toLocaleString?.() || "0"}
+                                                            ৳{(rental?.rentalPrice ?? rental?.discountPrice ?? rental?.price)?.toLocaleString?.() || "0"}
                                                             <span className="text-xs text-[#A1A1AA] font-normal">
-                                                                {" "}/ {rental?.rentalType?.toLowerCase() || "N/A"}
+                                                                {" "}/ {(rental?.rentalType ?? rental?.fileType)?.toLowerCase() || "N/A"}
                                                             </span>
                                                         </p>
 
@@ -411,7 +413,7 @@ export default async function AdminDashboard() {
 
                                                     {/* Owner */}
                                                     <p className="text-xs text-[#A1A1AA]">
-                                                        Owner: {rental?.owner?.name || "Unknown"}
+                                                        Owner: {rental?.owner?.name || rental?.seller?.name || "Unknown"}
                                                     </p>
 
                                                     <p className="text-xs font-semibold text-purple-300">

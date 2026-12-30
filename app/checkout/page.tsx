@@ -2,7 +2,6 @@ import { LockKeyhole } from "lucide-react"
 
 import { CheckoutPaymentForm } from "@/components/checkout-payment-form"
 import { getSingleEquipment } from "@/lib/api/equipments"
-import { BDT_PER_USD, bdtToUsdCents } from "@/lib/checkout-pricing"
 import type { EquipmentDataType } from "@/lib/eqtype"
 import { redirect } from "next/navigation"
 
@@ -30,7 +29,7 @@ export default async function CheckoutPage({
         : params.quantity
     const quantity = Number(quantityValue ?? 1)
     let equipment: EquipmentDataType | undefined
-    let totalUsdCents = 5000
+    let totalUsdCents = 0
 
     if (equipmentId) {
         if (!Number.isInteger(quantity) || quantity < 1) {
@@ -39,16 +38,22 @@ export default async function CheckoutPage({
 
         const fetchedEquipment: EquipmentDataType =
             await getSingleEquipment(equipmentId)
+        const unitPrice =
+            fetchedEquipment.discountPrice ?? fetchedEquipment.price
 
         if (
             fetchedEquipment.status !== "approved" ||
-            quantity > fetchedEquipment.availableQuantity
+            (fetchedEquipment.availableQuantity !== undefined &&
+                (!Number.isInteger(fetchedEquipment.availableQuantity) ||
+                    quantity > fetchedEquipment.availableQuantity)) ||
+            !Number.isFinite(unitPrice) ||
+            unitPrice <= 0
         ) {
-            throw new Error("This equipment is not available in that quantity")
+            throw new Error("This equipment is not available at the selected price or quantity.")
         }
 
         equipment = fetchedEquipment
-        totalUsdCents = bdtToUsdCents(fetchedEquipment.rentalPrice) * quantity
+        totalUsdCents = Math.round(unitPrice * 100) * quantity
     }
 
     if (canceled) {
@@ -73,11 +78,11 @@ export default async function CheckoutPage({
                     Secure checkout
                 </h1>
                 <p className="mt-2 text-sm text-[#A1A1AA]">
-                    One-time payment. Continue with Stripe to complete your payment.
+                    One-time purchase. Continue with Stripe to complete your payment.
                 </p>
 
                 <div className="my-7 flex items-center justify-between border-y border-white/10 py-5">
-                    <span className="text-sm text-[#A1A1AA]">Total due</span>
+                    <span className="text-sm text-[#A1A1AA]">Purchase total</span>
                     <span className="text-3xl font-bold text-white">
                         ${(totalUsdCents / 100).toFixed(2)}
                     </span>
@@ -87,9 +92,11 @@ export default async function CheckoutPage({
                     <div className="mb-6 space-y-1 text-sm text-[#A1A1AA]">
                         <p className="font-semibold text-white">{equipment.name}</p>
                         <p>
-                            ৳{(equipment.rentalPrice * quantity).toLocaleString("en-BD")}{" "}
-                            ({quantity} {quantity === 1 ? "unit" : "units"}) ·
-                            Exchange rate: $1 = ৳{BDT_PER_USD}
+                            ${(
+                                (equipment.discountPrice ?? equipment.price) *
+                                quantity
+                            ).toFixed(2)}{" "}
+                            ({quantity} {quantity === 1 ? "unit" : "units"})
                         </p>
                     </div>
                 )}

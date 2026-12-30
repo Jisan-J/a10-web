@@ -1,5 +1,0 @@
-import { redirect } from "next/navigation"
-
-export default function BuyerDashboardPage() {
-  redirect("/dashboards/customer")
-}

@@ -5,7 +5,8 @@ export interface EquipmentDataType {
   category: string;
   shortDescription: string;
   description: string;
-  thumbnail: string;
+  thumbnail?: string;
+  image?: string;
   previewImages: string[];
 
   file: {
@@ -16,8 +17,12 @@ export interface EquipmentDataType {
   };
 
   price: number;
-  regularPrice: number;
+  regularPrice?: number;
   discountPrice: number | null;
+  availableQuantity?: number;
+  rentalPrice?: number;
+  rentalType?: string;
+  location?: string;
 
   tags: string[];
 
@@ -36,41 +41,54 @@ export interface EquipmentDataType {
     image: string;
     storeName: string;
   };
+  owner?: {
+    name?: string;
+    email?: string;
+    phone?: string;
+    image?: string;
+  };
 
   createdAt: string;
   updatedAt: string;
 }
 
 export type BookingDataType = {
-
   _id: string;
   equipmentId: string;
   equipmentName: string;
-  equipmentImage: string;
-  rentalPrice: number;
-  rentalType: string;
+  equipmentImage?: string;
+  productSlug?: string;
+  rentalPrice?: number;
+  unitPrice?: number;
+  rentalType?: string;
+  purchaseType?: string;
+  currency?: string;
   equipmentCategory?: string;
   customer: {
+    userId?: string;
     name: string;
     email: string;
     image?: string;
   };
-  owner: {
+  customerName?: string;
+  customerEmail?: string;
+  customerImage?: string;
+  owner?: {
     name: string;
     email: string;
-    phone: string;
-    image: string;
+    phone?: string;
+    image?: string;
+    storeName?: string;
   };
-
-
   quantity: number;
-  startDate: string;
-  endDate: string;
-  phone: string;
-  deliveryAddress: string;
-  specialInstructions: string;
+  purchaseDate?: string;
+  startDate?: string;
+  endDate?: string;
+  phone?: string;
+  deliveryAddress?: string;
+  specialInstructions?: string;
   totalPrice: number;
-  payment: {
+  payment?: {
     status: string;
     transactionId: string | null;
   };

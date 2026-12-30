@@ -33,7 +33,7 @@ const EquipmentCard = ({ equipment }: { equipment: EquipmentDataType }) => {
             <div className="relative h-44 sm:h-48 overflow-hidden bg-[#272044]">
 
                 <Image
-                    src={equipment.thumbnail}
+                    src={equipment.thumbnail || equipment.image || fallbackImage}
                     alt={equipment?.name}
                     fill
                     sizes="(max-width: 640px) 100vw, (max-width: 1024px) 50vw, 33vw"

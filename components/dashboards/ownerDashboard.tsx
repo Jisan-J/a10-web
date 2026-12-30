@@ -140,7 +140,7 @@ export default async function OwnerDashboard() {
               hover:bg-white/5 border-[#d5d0ff28]"
                         >
                             <FiShoppingCart size={21} />
-                            My Rentals
+                            Overview
                         </TabsTrigger>
 
                         <TabsTrigger
@@ -156,7 +156,7 @@ export default async function OwnerDashboard() {
               hover:bg-white/5 border-[#d5d0ff28]"
                         >
                             <FiBox size={21} />
-                            My Equipments
+                            My Products
                         </TabsTrigger>
 
                         <TabsTrigger
@@ -187,7 +187,7 @@ export default async function OwnerDashboard() {
               hover:bg-white/5 border-[#d5d0ff28]"
                         >
                             <IoAddCircleOutline size={21} />
-                            Post New Equipment
+                            Add New Product
                         </TabsTrigger>
 
 

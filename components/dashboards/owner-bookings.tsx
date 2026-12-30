@@ -226,7 +226,7 @@ export default function OwnerBookings({ bookings }: Props) {
                                     </TableHead>
 
                                     <TableHead className="text-[#A1A1AA]">
-                                        Rental Period
+                                        Purchase / Rental Date
                                     </TableHead>
 
                                     <TableHead className="text-[#A1A1AA]">
@@ -281,11 +281,11 @@ export default function OwnerBookings({ bookings }: Props) {
 
                                                 <div className="relative flex h-10 w-10 shrink-0 items-center justify-center overflow-hidden rounded-full bg-purple-500/20 text-purple-300">
 
-                                                    {booking?.customer?.image ? (
+                                                    {booking?.customer?.image || booking?.customerImage ? (
 
                                                         <Image
-                                                            src={booking?.customer?.image || "/images/gear-0.webp"}
-                                                            alt={booking?.customer?.name || "Customer"}
+                                                            src={booking?.customer?.image || booking?.customerImage || "/images/gear-0.webp"}
+                                                            alt={booking?.customer?.name || booking?.customerName || "Customer"}
                                                             fill
                                                             sizes="40px"
                                                             className="object-cover"
@@ -294,7 +294,7 @@ export default function OwnerBookings({ bookings }: Props) {
                                                     ) : (
 
                                                         <span className="font-semibold">
-                                                            {booking?.customer?.name?.charAt(0) || "U"}
+                                                            {(booking?.customer?.name || booking?.customerName)?.charAt(0) || "U"}
                                                         </span>
 
                                                     )}
@@ -305,11 +305,11 @@ export default function OwnerBookings({ bookings }: Props) {
                                                 <div className="min-w-0">
 
                                                     <p className="font-medium text-white">
-                                                        {booking?.customer?.name || "Unknown"}
+                                                        {booking?.customer?.name || booking?.customerName || "Unknown"}
                                                     </p>
 
                                                     <p className="max-w-[180px] truncate text-xs text-[#A1A1AA]">
-                                                        {booking?.customer?.email || "No email"}
+                                                        {booking?.customer?.email || booking?.customerEmail || "No email"}
                                                     </p>
 
                                                 </div>
@@ -319,17 +319,25 @@ export default function OwnerBookings({ bookings }: Props) {
                                         </TableCell>
 
 
-                                        {/* Rental Dates */}
+                                        {/* Purchase or rental date */}
 
                                         <TableCell>
 
-                                            <div className="text-sm text-white">
-                                                {booking?.startDate || "N/A"}
-                                            </div>
+                                            {booking?.purchaseDate ? (
+                                                <div className="text-sm text-white">
+                                                    {new Date(booking.purchaseDate).toLocaleDateString()}
+                                                </div>
+                                            ) : (
+                                                <>
+                                                    <div className="text-sm text-white">
+                                                        {booking?.startDate || "N/A"}
+                                                    </div>
 
-                                            <div className="mt-1 text-xs text-[#A1A1AA]">
-                                                to {booking?.endDate || "N/A"}
-                                            </div>
+                                                    <div className="mt-1 text-xs text-[#A1A1AA]">
+                                                        to {booking?.endDate || "N/A"}
+                                                    </div>
+                                                </>
+                                            )}
 
                                         </TableCell>
 
@@ -339,7 +347,7 @@ export default function OwnerBookings({ bookings }: Props) {
                                         <TableCell>
 
                                             <p className="font-semibold text-[#d8b4fe]">
-                                                ৳{booking?.totalPrice?.toLocaleString?.() || "0"}
+                                                {booking?.currency?.toLowerCase() === "usd" ? "$" : "৳"}{booking?.totalPrice?.toLocaleString?.() || "0"}
                                             </p>
 
                                             <p className="mt-1 text-xs text-[#A1A1AA]">
