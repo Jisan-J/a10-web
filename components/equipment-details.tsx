@@ -6,6 +6,7 @@ import { EquipmentDataType } from "@/lib/eqtype";
 
 import { EquipmentBackButton } from "@/components/equipment-back-button";
 import { EquipmentBookingPanel } from "@/components/equipment-booking-panel";
+import { ReviewForm } from "@/components/review-form";
 import { Badge } from "@/components/ui/badge";
 import { Button } from "@/components/ui/button";
 import { Card, CardContent } from "@/components/ui/card";
@@ -164,10 +165,20 @@ const EquipmentDetails = async ({
 
 
 
-                    <div className="lg:col-span-1">
-                        <EquipmentBookingPanel
-                            equipment={equipment}
-                        />
+                    {/* RIGHT SIDE - BOOKING PANEL + REVIEW FORM */}
+
+                    <div className="flex flex-col gap-6 lg:col-span-1">
+
+                        {/* Wrapper keeps the booking panel's sticky containing
+                            block the same size as the panel itself. */}
+                        <div>
+                            <EquipmentBookingPanel
+                                equipment={equipment}
+                            />
+                        </div>
+
+                        <ReviewForm equipmentId={equipment._id} />
+
                     </div>
                 </div>
 

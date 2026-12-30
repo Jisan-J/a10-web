@@ -32,6 +32,12 @@ export interface EquipmentDataType {
   rating: number;
   totalReviews: number;
   totalSales: number;
+  reviews?: {
+    name: string;
+    image: string;
+    rating: number;
+    comment: string;
+  }[];
 
   status: "approved" | "pending" | "rejected" | "archived";
 
