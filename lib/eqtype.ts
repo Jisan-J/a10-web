@@ -1,22 +1,45 @@
-export type EquipmentDataType = {
-  _id: string;
+export interface EquipmentDataType {
+  _id:string;
   name: string;
-  description: string;
+  slug: string;
   category: string;
-  rentalPrice: number;
-  rentalType: "Hourly" | "Daily" | "Weekly" | "Monthly";
-  location: string;
-  availableQuantity: number;
-  image: string;
-  owner: {
+  shortDescription: string;
+  description: string;
+  thumbnail: string;
+  previewImages: string[];
+
+  file: {
+    storageKey: string;
+    fileType: string;
+    fileSize: number;
+    extension: string;
+  };
+
+  price: number;
+  regularPrice: number;
+  discountPrice: number | null;
+
+  tags: string[];
+
+  fileType: string;
+  fileSize: number;
+
+  rating: number;
+  totalReviews: number;
+  totalSales: number;
+
+  status: "approved" | "pending" | "rejected" | "archived";
+
+  seller: {
     name: string;
     email: string;
-    phone: string;
     image: string;
+    storeName: string;
   };
-  termsAndConditions: string;
-  status: string;
-};
+
+  createdAt: string;
+  updatedAt: string;
+}
 
 export type BookingDataType = {
 

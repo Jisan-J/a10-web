@@ -22,28 +22,79 @@ const Allequipment = async ({
 }) => {
 
     const params = await searchParams;
-    const ownerEmail = params.ownerEmail;
-    const filterParams = { ...params };
-    delete filterParams.ownerEmail;
-    delete filterParams.ownerName;
-    const urlsearch = new URLSearchParams(
-        filterParams as Record<string, string>,
-    );
-    const query = urlsearch.toString();
+    const ownerEmail = params.ownerEmail?.toLowerCase();
+    const allRentals: EquipmentDataType[] = await getEquipments();
+    const categories = Array.from(
+        new Set(allRentals.map((equipment) => equipment.category).filter(Boolean)),
+    ).sort((a, b) => a.localeCompare(b));
+    const rentalTypes = Array.from(
+        new Set(allRentals.map((equipment) => equipment.rentalType).filter(Boolean)),
+    ).sort((a, b) => a.localeCompare(b));
+    const search = params.search?.trim().toLowerCase();
 
-    const allRentals: EquipmentDataType[] = await getEquipments(query);
-    const rentals = ownerEmail
-        ? allRentals.filter(
-            (equipment) =>
-                equipment.owner?.email?.toLowerCase() ===
-                ownerEmail.toLowerCase(),
-        )
-        : allRentals;
+    const rentals = allRentals.filter((equipment) => {
+        const ownerMatches =
+            !ownerEmail ||
+            equipment.owner?.email?.toLowerCase() === ownerEmail;
+        const categoryMatches =
+            !params.category || equipment.category === params.category;
+        const rentalTypeMatches =
+            !params.rentalType || equipment.rentalType === params.rentalType;
+        const priceMatches =
+            !params.price ||
+            params.price === "all" ||
+            (params.price === "0-5k" &&
+                equipment.rentalPrice >= 0 &&
+                equipment.rentalPrice <= 5000) ||
+            (params.price === "5k-10k" &&
+                equipment.rentalPrice > 5000 &&
+                equipment.rentalPrice <= 10000) ||
+            (params.price === "10k-20k" &&
+                equipment.rentalPrice > 10000 &&
+                equipment.rentalPrice <= 20000) ||
+            (params.price === "20k+" && equipment.rentalPrice > 20000) ||
+            !["0-5k", "5k-10k", "10k-20k", "20k+"].includes(params.price);
+        const availabilityMatches =
+            !params.availability ||
+            params.availability === "all" ||
+            (params.availability === "available" &&
+                equipment.availableQuantity > 0) ||
+            (params.availability === "unavailable" &&
+                equipment.availableQuantity <= 0);
+        const searchMatches =
+            !search ||
+            [equipment.name, equipment.category, equipment.location].some(
+                (value) => value?.toLowerCase().includes(search),
+            );
+
+        return (
+            ownerMatches &&
+            categoryMatches &&
+            rentalTypeMatches &&
+            priceMatches &&
+            availabilityMatches &&
+            searchMatches
+        );
+    });
+    const sort = params.sort || "recent";
+    rentals.sort((a, b) => {
+        if (sort === "low-to-high") {
+            return a.rentalPrice - b.rentalPrice;
+        }
+        if (sort === "high-to-low") {
+            return b.rentalPrice - a.rentalPrice;
+        }
+        return String(b._id).localeCompare(String(a._id));
+    });
 
     return (
         <div className="equipment-page [&]:[min-height:100vh] [&]:[background:transparent]">
             <main className="equipment-layout shell [&]:[width:min(calc(100%_-_64px),1440px)] [&]:[margin-inline:auto] [&]:[padding-block:28px_64px] [&]:[display:grid] [&]:[grid-template-columns:minmax(260px,300px)_minmax(0,1fr)] [&]:[align-items:start] [&]:[gap:30px] max-[900px]:[&]:[grid-template-columns:minmax(0,1fr)] max-[900px]:[&]:[gap:24px] [&]:[width:min(100%_-_96px,_1280px)] [&]:[margin-inline:auto] max-[900px]:[&]:[width:calc(100%_-_48px)] max-[680px]:[&]:[width:calc(100%_-_32px)]">
-                <Catalog params={params} />
+                <Catalog
+                    params={params}
+                    categories={categories}
+                    rentalTypes={rentalTypes}
+                />
 
                 <section className="equipment-results [&]:[min-width:0] [&]:[padding-top:4px]">
                     <div className="section-heading equipment-results-heading [&]:[display:none] max-[900px]:[&]:[display:none] min-[901px]:[&]:[display:flex] [&]:[display:flex] [&]:[justify-content:space-between] [&]:[gap:14px] [&]:[align-items:flex-end] [&]:[margin-bottom:18px] [&_h2]:[font-size:clamp(29px,3vw,43px)] [&_h2]:[font-weight:700] [&_h2]:[letter-spacing:-.057em] [&_.screen-title]:[font-size:clamp(29px,3vw,43px)] [&_.screen-title]:[font-weight:700] [&_.screen-title]:[letter-spacing:-.057em] [&_.eyebrow]:[margin-bottom:7px] max-[680px]:[&]:[flex-wrap:wrap] max-[680px]:[&]:[align-items:flex-start]">

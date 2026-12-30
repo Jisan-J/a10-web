@@ -18,7 +18,7 @@ export function Navbar() {
   return (
     <header className="topbar [&]:[position:sticky] [&]:[top:0] [&]:[z-index:20] [&]:[background:#10111dc2] [&]:[border-bottom:1px_solid_#d5c6ff29] [&]:[box-shadow:0_10px_38px_#05061140,inset_0_1px_0_#ffffff0b] [&]:[backdrop-filter:blur(24px)_saturate(155%)]">
       <div className="shell nav-inner [&]:[height:72px] [&]:[display:flex] [&]:[align-items:center] [&]:[gap:clamp(12px,2vw,28px)] max-[680px]:[&]:[position:relative] max-[680px]:[&]:[height:68px] max-[680px]:[&]:[min-height:68px] max-[680px]:[&]:[gap:10px] max-[380px]:[&]:[gap:6px] [&]:[width:min(100%_-_96px,_1280px)] [&]:[margin-inline:auto] max-[900px]:[&]:[width:calc(100%_-_48px)] max-[680px]:[&]:[width:calc(100%_-_32px)]">
-            <button
+        <button
           type="button"
           className="nav-menu-toggle [&]:[display:none] max-[680px]:[&]:[display:inline-flex] max-[680px]:[&]:[width:40px] max-[680px]:[&]:[height:40px] max-[680px]:[&]:[flex:none] max-[680px]:[&]:[align-items:center] max-[680px]:[&]:[justify-content:center] max-[680px]:[&]:[border:1px_solid_#d5c6ff45] max-[680px]:[&]:[border-radius:11px] max-[680px]:[&]:[color:#f1eaff] max-[680px]:[&]:[background:linear-gradient(145deg,#ffffff12,#a78bfa16)] max-[680px]:[&]:[box-shadow:inset_0_1px_0_#ffffff1a] max-[680px]:[&]:[backdrop-filter:blur(16px)] max-[680px]:[&:hover]:[border-color:#d5b5ff80] max-[680px]:[&:hover]:[background:#a78bfa26] max-[380px]:[&]:[width:36px] max-[380px]:[&]:[height:36px]"
           aria-label={isMenuOpen ? "Close navigation menu" : "Open navigation menu"}
@@ -34,15 +34,12 @@ export function Navbar() {
         </button>
         <Link
           href="/"
-          className="brand [&]:[display:inline-flex] [&]:[align-items:center] [&]:[flex:none] [&]:[gap:10px] [&]:[min-height:44px] [&]:[font:700_25px/1_Space_Grotesk] [&]:[letter-spacing:-.065em] [&_>_span:last-child_>_span]:[color:#c1a5ff] max-[680px]:[&]:[gap:8px] max-[680px]:[&]:[font-size:22px] max-[380px]:[&]:[gap:6px] max-[380px]:[&]:[font-size:20px]"
-          aria-label="PixelMart home"
+          className="brand [&]:[display:inline-flex] [&]:[align-items:center] [&]:[flex:none] [&]:[gap:10px] [&]:[min-height:44px] [&]:[font:700_25px/1_Space_Grotesk] [&]:[letter-spacing:-.065em]  max-[680px]:[&]:[gap:8px] max-[680px]:[&]:[font-size:22px] max-[380px]:[&]:[gap:6px] max-[380px]:[&]:[font-size:20px]"
+          aria-label="GearGrid home"
           onClick={closeMenu}
         >
-          <span className="brand-mark hidden md:flex justify-center [&]:[width:38px] [&]:[height:38px] [&]:[display:grid] [&]:[place-items:center] [&]:[color:#fff] [&]:[border-radius:10px] [&]:[background:linear-gradient(145deg,#9555ff,#6325cc)] [&]:[border:1px_solid_#c5a2ff65] [&]:[box-shadow:inset_0_1px_0_#fff3,0_5px_20px_#7427d04d] max-[680px]:[&]:[width:34px] max-[680px]:[&]:[height:34px] max-[380px]:[&]:[width:32px] max-[380px]:[&]:[height:32px]">
-            <FiGrid size={23} className=" shrink-0" aria-hidden="true" />
-          </span>
           <span>
-            Pixel<span>Mart</span>
+            Pixel<span className="text-sky-800/60">Mart</span>
           </span>
         </Link>
 
@@ -54,18 +51,13 @@ export function Navbar() {
           <Link href="/" onClick={closeMenu}>
             Home
           </Link>
-          <Link href="/products" onClick={closeMenu}>
-            Explore Products
-          </Link>
-          <Link href="/become-a-seller" onClick={closeMenu}>
-            Become a Seller
+          <Link href="/equipment" onClick={closeMenu}>
+            Products
           </Link>
           <Link href="/about" onClick={closeMenu}>
-            About
+            Become a Seller
           </Link>
-          <Link href="/contact" onClick={closeMenu}>
-            Contact
-          </Link>
+          
           {session?.user && (
             <Link
               href={getDashboardPath(session.user.role)}
@@ -113,7 +105,7 @@ export function Navbar() {
           )}
         </div>
 
-    
+
       </div>
     </header>
   )

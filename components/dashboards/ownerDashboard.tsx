@@ -37,18 +37,19 @@ import {
 } from "@/components/ui/table";
 import { getEquipments, getOwnerEquipments } from "@/lib/api/equipments";
 import { LogoutButton } from "@/components/dashboards/logout-button";
-import { BookingDataType, EquipmentDataType } from "@/lib/eqtype";
+import type { EquipmentDataType } from "@/lib/eqtype";
+import { getBookingChartData } from "@/lib/booking-chart-data";
 import Image from "next/image";
 import Link from "next/link";
 import { Badge } from "../ui/badge";
 import EditEquipmentDialog from "./EditEquipmentDialog";
 import DeleteEquipmentDialog from "./DeleteEquipmentDialog";
 import { CreateEquipment } from "./create-equipment";
-import { getCustomerBookings, getEquipmentBookings } from "@/lib/api/booking";
+import { getEquipmentBookings } from "@/lib/api/booking";
 import OwnerBookings from "./owner-bookings";
-import RemovedEquipmentDialog from "./remove-booking-item";
 import { FaFirstOrderAlt, FaNoteSticky } from "react-icons/fa6";
 import { FaBookmark, FaCartPlus, FaFirstOrder, FaNotesMedical } from "react-icons/fa";
+import { PixelmartSellerCharts } from "./pixelmart-overview-charts";
 
 
 
@@ -68,17 +69,23 @@ import { FaBookmark, FaCartPlus, FaFirstOrder, FaNotesMedical } from "react-icon
 
 export default async function OwnerDashboard() {
 
-    const rentals: EquipmentDataType[] = await getOwnerEquipments();
+    let rentals: EquipmentDataType[] = [];
+    let equipmentLoadError = "";
+    try {
+        rentals = await getOwnerEquipments();
+    } catch (error) {
+        if (!(error instanceof Error)) {
+            throw error;
+        }
+        equipmentLoadError = error.message;
+    }
     const session = await auth.api.getSession({ headers: await headers() });
-    const myBookings = await getCustomerBookings(
-        session?.user?.email || ""
-    );
     const user = session?.user;
-
 
     const bookings = await getEquipmentBookings(
         session?.user?.email || ""
     );
+    const chartData = getBookingChartData(bookings);
 
     return (
         <main className="min-h-screen text-[#F4F4F5] relative overflow-clip">
@@ -106,7 +113,7 @@ export default async function OwnerDashboard() {
                         </p>
                     </div>
 
-                   
+
                 </header>
 
 
@@ -225,126 +232,13 @@ export default async function OwnerDashboard() {
                             value="rentals"
                             className="mt-0 w-full outline-none focus-visible:ring-0"
                         >
-                            <div className="flex flex-col gap-4">
-
-                                {myBookings.length > 0 ? (
-                                    myBookings.map((booking: BookingDataType, index: number) => (
-
-                                        <div
-                                            key={booking?._id ?? `booking-${index}`}
-                                            className="dashboard-equipment-card glass group flex flex-col sm:flex-row sm:items-center gap-4 sm:gap-5 rounded-2xl p-4 [&]:[transition:border-color_.2s,background_.2s,box-shadow_.2s] [&:hover]:[border-color:#bda4ff9c] [&:hover]:[background:radial-gradient(120%_90%_at_0%_0%,#b77bff42,transparent_58%),linear-gradient(145deg,#45365fb8,#1c263bb8)] [&:hover]:[box-shadow:inset_0_1px_0_#ffffff1b,0_20px_46px_#170e3280] [&]:[border:1px_solid_#d9ceff2e] [&]:[border-radius:14px] [&]:[background:radial-gradient(125%_90%_at_0%_0%,#a56eff20,transparent_58%),radial-gradient(105%_90%_at_100%_100%,#e879f914,transparent_62%),linear-gradient(145deg,#282541b8_0%,#171725b8_54%,#121a27c2_100%)] [&]:[box-shadow:inset_0_1px_0_#ffffff16,0_16px_42px_#05061145] [&]:[backdrop-filter:blur(22px)_saturate(155%)] [&[data-slot=card]]:[padding-block:0] [&[data-slot=card]]:[gap:0] [&.padded[data-slot=card]]:[padding:clamp(16px,3vw,30px)] [&.info-card[data-slot=card]]:[padding:18px] [&.metric[data-slot=card]]:[padding:15px] [&.metric[data-slot=card]]:[gap:12px] [&.metric[data-slot=card]]:[flex-direction:row] [&.filters[data-slot=card]]:[padding:15px] [&.filters[data-slot=card]]:[gap:12px] [&.filters[data-slot=card]]:[display:grid] [&:not(.catalog-filter-card)]:[border-color:#e0d8ff3b] [&:not(.catalog-filter-card)]:[background:radial-gradient(125%_90%_at_0%_0%,#a56eff29,transparent_58%),radial-gradient(105%_90%_at_100%_100%,#e879f91c,transparent_62%),linear-gradient(145deg,#393253a8_0%,#202139a8_54%,#142333b8_100%)] [&:not(.catalog-filter-card)]:[box-shadow:inset_0_1px_0_#ffffff24,inset_0_-1px_0_#ffffff08,0_16px_42px_#05061150] [&:not(.catalog-filter-card)]:[backdrop-filter:blur(24px)_saturate(170%)] [&.category-card:hover]:[border-color:#bca2ff9c] [&.category-card:hover]:[background:radial-gradient(120%_90%_at_0%_0%,#b77bff42,transparent_58%),radial-gradient(100%_90%_at_100%_100%,#e879f925,transparent_62%),linear-gradient(145deg,#45365fb8,#1c263bb8)] [&.category-card]:[white-space:normal] [&.category-card]:[height:auto]"
-                                        >
-
-                                            {/* Equipment Image and Details */}
-                                            <Link
-                                                href={`/equipment/${booking?.equipmentId ?? ""}`}
-                                                className="flex min-w-0 flex-1 flex-col gap-4 rounded-xl sm:flex-row sm:items-center sm:gap-5"
-                                            >
-
-                                                <div className="relative w-full h-44 sm:w-20 sm:h-20 shrink-0 overflow-hidden rounded-xl">
-                                                    <Image
-                                                        src={booking?.equipmentImage || "/images/gear-0.webp"}
-                                                        alt={booking?.equipmentName || "Equipment"}
-                                                        fill
-                                                        sizes="80px"
-                                                        className="object-cover group-hover:scale-105 transition-transform duration-500"
-                                                    />
-                                                </div>
-
-                                                <div className="flex-1 min-w-0 space-y-2">
-
-                                                    {/* Name and Badges */}
-                                                    <div className="flex flex-wrap items-center gap-2">
-
-                                                        <h3 className="text-base font-bold text-white">
-                                                            {booking?.equipmentName || "Equipment"}
-                                                        </h3>
-
-                                                        <Badge
-                                                            className={`${booking?.payment?.status === "paid"
-                                                                ? "bg-emerald-500/10 text-emerald-300 border border-emerald-400/20"
-                                                                : "bg-amber-500/10 text-amber-300 border border-amber-400/20"
-                                                                }`}
-                                                        >
-                                                            {booking?.payment?.status || "Pending"}
-                                                        </Badge>
-
-                                                        <Badge className="bg-purple-500/10 text-purple-200 border border-purple-400/20">
-                                                            {booking?.rentalType || "N/A"}
-                                                        </Badge>
-
-                                                    </div>
-
-                                                    {/* Booking Dates */}
-                                                    <p className="text-sm text-[#A1A1AA]">
-                                                        Rental Period: {booking?.startDate || "N/A"} - {booking?.endDate || "N/A"}
-                                                    </p>
-
-                                                    {/* Price and Quantity */}
-                                                    <div className="flex flex-wrap items-center gap-x-4 gap-y-2 text-sm">
-
-                                                        <p className="font-semibold text-[#d8b4fe]">
-                                                            ৳{booking?.totalPrice?.toLocaleString?.() || "0"}
-                                                            <span className="text-xs text-[#A1A1AA] font-normal">
-                                                                {" "}Total Price
-                                                            </span>
-                                                        </p>
-
-                                                        <span className="hidden sm:block text-white/30">•</span>
-
-                                                        <p className="text-emerald-300 font-medium">
-                                                            Quantity: {booking?.quantity ?? 0} units
-                                                        </p>
-
-                                                    </div>
-
-                                                    {/* Owner */}
-                                                    <p className="text-xs text-[#A1A1AA]">
-                                                        Owner: {booking?.owner?.name || "Unknown"}
-                                                    </p>
-
-                                                    <p className="text-xs font-semibold text-purple-300">
-                                                        View equipment details
-                                                    </p>
-
-                                                </div>
-
-                                            </Link>
-                                           
-                                            {/* Booking Information */}
-                                            <div className="flex flex-row sm:flex-col lg:flex-row gap-2 sm:justify-center shrink-0">
-
-                                                <div className="rounded-xl border border-white/10 bg-white/5 px-4 py-3">
-                                                    <p className="text-xs text-[#A1A1AA]">
-                                                        Booking ID
-                                                    </p>
-                                                    <p className="text-xs text-white font-medium">
-                                                        #{booking?._id?.slice(-8) || "N/A"}
-                                                    </p>
-                                                </div>
-
-                                            </div>
-                                             <div className="flex flex-row sm:flex-col lg:flex-row gap-2 sm:justify-center shrink-0">
-
-                                                {/* Delete Dialog */}
-                                                <RemovedEquipmentDialog item={booking} />
-
-                                            </div>
-
-                                        </div>
-
-                                    ))
-                                ) : (
-
-                                    <div className="glass text-center py-16 rounded-2xl [&]:[border:1px_solid_#d9ceff2e] [&]:[border-radius:14px] [&]:[background:radial-gradient(125%_90%_at_0%_0%,#a56eff20,transparent_58%),radial-gradient(105%_90%_at_100%_100%,#e879f914,transparent_62%),linear-gradient(145deg,#282541b8_0%,#171725b8_54%,#121a27c2_100%)] [&]:[box-shadow:inset_0_1px_0_#ffffff16,0_16px_42px_#05061145] [&]:[backdrop-filter:blur(22px)_saturate(155%)] [&[data-slot=card]]:[padding-block:0] [&[data-slot=card]]:[gap:0] [&.padded[data-slot=card]]:[padding:clamp(16px,3vw,30px)] [&.info-card[data-slot=card]]:[padding:18px] [&.metric[data-slot=card]]:[padding:15px] [&.metric[data-slot=card]]:[gap:12px] [&.metric[data-slot=card]]:[flex-direction:row] [&.filters[data-slot=card]]:[padding:15px] [&.filters[data-slot=card]]:[gap:12px] [&.filters[data-slot=card]]:[display:grid] [&:not(.catalog-filter-card)]:[border-color:#e0d8ff3b] [&:not(.catalog-filter-card)]:[background:radial-gradient(125%_90%_at_0%_0%,#a56eff29,transparent_58%),radial-gradient(105%_90%_at_100%_100%,#e879f91c,transparent_62%),linear-gradient(145deg,#393253a8_0%,#202139a8_54%,#142333b8_100%)] [&:not(.catalog-filter-card)]:[box-shadow:inset_0_1px_0_#ffffff24,inset_0_-1px_0_#ffffff08,0_16px_42px_#05061150] [&:not(.catalog-filter-card)]:[backdrop-filter:blur(24px)_saturate(170%)] [&.category-card:hover]:[border-color:#bca2ff9c] [&.category-card:hover]:[background:radial-gradient(120%_90%_at_0%_0%,#b77bff42,transparent_58%),radial-gradient(100%_90%_at_100%_100%,#e879f925,transparent_62%),linear-gradient(145deg,#45365fb8,#1c263bb8)] [&.category-card]:[white-space:normal] [&.category-card]:[height:auto]">
-                                        <p className="text-[#A1A1AA]">
-                                            No bookings found.
-                                        </p>
-                                    </div>
-
-                                )}
-
-                            </div>
+                            <PixelmartSellerCharts
+                                monthlySales={chartData.monthlySales}
+                                monthlyEarnings={chartData.monthlyEarnings}
+                                bestSellingProducts={
+                                    chartData.bestSellingProducts
+                                }
+                            />
                         </TabsContent>
                         {/* My Equipment */}
                         <TabsContent
@@ -354,7 +248,14 @@ export default async function OwnerDashboard() {
                         >
                             <div className="flex flex-col gap-4">
 
-                                {rentals.length > 0 ? (
+                                {equipmentLoadError ? (
+                                    <div
+                                        role="alert"
+                                        className="glass rounded-2xl p-6 text-center text-red-200"
+                                    >
+                                        {equipmentLoadError}
+                                    </div>
+                                ) : rentals.length > 0 ? (
                                     rentals.map((rental: EquipmentDataType, idx: number) => (
 
                                         <div
@@ -369,7 +270,7 @@ export default async function OwnerDashboard() {
                                                 {/* Equipment Image */}
                                                 <div className="relative w-full h-44 sm:w-20 sm:h-20 shrink-0 overflow-hidden rounded-xl">
                                                     <Image
-                                                        src={rental?.image || "/images/gear-0.webp"}
+                                                        src={rental?.thumbnail || "/images/gear-0.webp"}
                                                         alt={rental?.name || "Equipment"}
                                                         fill
                                                         sizes="80px"
@@ -405,31 +306,25 @@ export default async function OwnerDashboard() {
                                                     </div>
 
                                                     {/* Location */}
-                                                    <p className="text-sm text-[#A1A1AA] truncate">
-                                                        Location: {rental?.location}
-                                                    </p>
 
                                                     {/* Price and Stock */}
                                                     <div className="flex flex-wrap items-center gap-x-4 gap-y-2 text-sm">
 
-                                                        <p className="font-semibold text-[#d8b4fe]">
-                                                            ৳{rental?.rentalPrice?.toLocaleString?.() || "0"}
+                                                        <p className="font-semibold text-lg text-[#d8b4fe]">
+                                                            ${rental?.price || "0"}
                                                             <span className="text-xs text-[#A1A1AA] font-normal">
-                                                                {" "}/ {rental?.rentalType?.toLowerCase() || "N/A"}
+                                                                {" "}/ {rental?.fileType || "N/A"}
                                                             </span>
                                                         </p>
 
                                                         <span className="hidden sm:block text-white/30">•</span>
 
-                                                        <p className="text-emerald-300 font-medium">
-                                                            Available Stock: {rental?.availableQuantity} units
-                                                        </p>
 
                                                     </div>
 
                                                     {/* Owner */}
                                                     <p className="text-xs text-[#A1A1AA]">
-                                                        Owner: {rental?.owner?.name || "Unknown"}
+                                                        Owner: {rental?.seller?.name || "Unknown"}
                                                     </p>
 
                                                     <p className="text-xs font-semibold text-purple-300">

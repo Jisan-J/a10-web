@@ -5,7 +5,7 @@ import { useState } from "react";
 import { useRouter } from "next/navigation";
 import Link from "next/link";
 import Image from "next/image";
-import { Check, X } from "lucide-react";
+import { Check, Trash2 } from "lucide-react";
 import { toast } from "sonner";
 
 import { Button } from "@/components/ui/button";
@@ -28,7 +28,7 @@ import {
 
 import {
   approveEquipment,
-  rejectEquipment,
+  deleteEquipment,
 } from "@/lib/action/curd-action";
 
 import { EquipmentDataType } from "@/lib/eqtype";
@@ -50,22 +50,30 @@ export function PendingEquipmentTable({
       toast.success("Equipment approved successfully!");
       router.refresh();
     } catch (error) {
-      toast.error("Failed to approve equipment");
+      toast.error(
+        error instanceof Error ? error.message : "Failed to approve equipment."
+      );
     } finally {
       setLoadingId(null);
     }
   };
 
-  const handleReject = async (id: string) => {
+  const handleDelete = async (id: string) => {
+    if (!window.confirm("Delete this equipment listing permanently?")) {
+      return;
+    }
+
     setLoadingId(id);
 
     try {
-      await rejectEquipment(id);
+      await deleteEquipment(id);
 
-      toast.success("Equipment rejected successfully!");
+      toast.success("Equipment listing deleted.");
       router.refresh();
     } catch (error) {
-      toast.error("Failed to reject equipment");
+      toast.error(
+        error instanceof Error ? error.message : "Failed to delete equipment."
+      );
     } finally {
       setLoadingId(null);
     }
@@ -117,7 +125,7 @@ export function PendingEquipmentTable({
                       className="flex min-w-[220px] items-center gap-3 rounded-sm focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-purple-400"
                     >
                       <Image
-                        src={item?.image || "/images/gear-0.webp"}
+                        src={item?.seller?.image || "/images/gear-0.webp"}
                         alt={item?.name || "Equipment"}
                         width={48}
                         height={48}
@@ -129,9 +137,7 @@ export function PendingEquipmentTable({
                           {item?.name || "Equipment"}
                         </p>
 
-                        <p className="text-xs text-[#A1A1AA]">
-                          {item?.location || "Unknown"}
-                        </p>
+                        
 
                         <p className="text-xs font-semibold text-purple-300">
                           View details
@@ -145,11 +151,11 @@ export function PendingEquipmentTable({
                     <div className="min-w-[170px]">
 
                       <p className="text-white font-medium">
-                        {item?.owner?.name}
+                        {item?.seller?.name}
                       </p>
 
                       <p className="text-xs text-[#A1A1AA]">
-                        {item?.owner?.email}
+                        {item?.seller?.email}
                       </p>
 
                     </div>
@@ -165,11 +171,11 @@ export function PendingEquipmentTable({
                   {/* Price */}
                   <TableCell>
                     <p className="text-white font-semibold">
-                      ৳{item?.rentalPrice?.toLocaleString?.() || "0"}
+                      ৳{item?.price || "0"}
                     </p>
 
                     <p className="text-xs text-[#A1A1AA]">
-                      / {item?.rentalType || "N/A"}
+                      / {item?.fileType || "N/A"}
                     </p>
                   </TableCell>
 
@@ -191,10 +197,10 @@ export function PendingEquipmentTable({
                         size="sm"
                         variant="destructive"
                         disabled={!itemId || loadingId === itemId}
-                        onClick={() => itemId && handleReject(itemId)}
+                        onClick={() => itemId && handleDelete(itemId)}
                       >
-                        <X className="w-4 h-4 mr-1" />
-                        Reject
+                        <Trash2 className="w-4 h-4 mr-1" />
+                        Delete
                       </Button>
 
                     </div>

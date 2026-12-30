@@ -41,6 +41,8 @@ import EditProfileDialog from "./Edit-profile";
 import Image from "next/image";
 import { UserType } from "@/app/userType";
 import { getCustomerBookings } from "@/lib/api/booking";
+import { getBookingChartData } from "@/lib/booking-chart-data";
+import { RentalBookingCharts } from "./pixelmart-overview-charts";
 import Link from "next/link";
 import { Badge } from "../ui/badge";
 import EditEquipmentDialog from "./EditEquipmentDialog";
@@ -58,6 +60,7 @@ export default async function CustomerDashboard() {
         session?.user?.email || ""
     );
     const user = session?.user;
+    const chartData = getBookingChartData(bookings);
 
     return (
         <main className="min-h-screen text-[#F4F4F5] relative overflow-clip">
@@ -162,6 +165,14 @@ export default async function CustomerDashboard() {
                             value="rentals"
                             className="mt-0 w-full outline-none focus-visible:ring-0"
                         >
+                            <RentalBookingCharts
+                                audience="customer"
+                                monthlySales={chartData.monthlySales}
+                                monthlyEarnings={chartData.monthlyEarnings}
+                                bestSellingProducts={
+                                    chartData.bestSellingProducts
+                                }
+                            />
                             <div className="flex flex-col gap-4">
 
                                 {bookings.length > 0 ? (
@@ -370,7 +381,7 @@ export default async function CustomerDashboard() {
 
                                 </CardContent>
                                 <div className="absolute top-4 right-4">
-                                    <EditProfileDialog user={{ name: user?.name, image: user?.image }} />
+                                    <EditProfileDialog user={{ name: user?.name, image: user?.image, email: user?.email }} />
 
                                 </div>
 

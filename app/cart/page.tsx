@@ -1,5 +1,5 @@
-import { CartPage } from "@/components/marketplace/cart-page"
+import { redirect } from "next/navigation"
 
-export default function CartRoute() {
-  return <CartPage />
+export default function CartPage() {
+  redirect("/equipment")
 }

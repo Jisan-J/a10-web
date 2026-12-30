@@ -1,4 +1,6 @@
 
+import type { BookingDataType } from "@/lib/eqtype";
+
 const BASE_URL =
   process.env.NEXT_PUBLIC_API_URL || "http://localhost:5000";
 
@@ -22,7 +24,9 @@ export const createBooking = async (bookingData: object) => {
 
 
 
-export const getCustomerBookings = async (email: string) => {
+export const getCustomerBookings = async (
+  email: string
+): Promise<BookingDataType[]> => {
     const res = await fetch(
         `${BASE_URL}/customer-bookings?email=${encodeURIComponent(email)}`,
         { cache: "no-store" }
@@ -34,7 +38,9 @@ export const getCustomerBookings = async (email: string) => {
 
     return res.json();
 };
-export const getEquipmentBookings = async (email: string) => {
+export const getEquipmentBookings = async (
+  email: string
+): Promise<BookingDataType[]> => {
     const res = await fetch(
         `${BASE_URL}/equipment-bookings?email=${encodeURIComponent(email)}`,
         { cache: "no-store" }

@@ -160,7 +160,7 @@ export class MarketplaceApiError extends Error {
 }
 
 function getApiBaseUrl() {
-  const apiUrl = process.env.NEXT_PUBLIC_API_URL
+  const apiUrl = process.env.NEXT_PUBLIC_API_URL||'http://localhost:5000'
 
   if (apiUrl) {
     return apiUrl.replace(/\/$/, "")

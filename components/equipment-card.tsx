@@ -1,6 +1,7 @@
 
 "use client";
 
+import { useState } from "react";
 import Image from "next/image";
 import Link from "next/link";
 
@@ -22,6 +23,8 @@ import {
 
 
 const EquipmentCard = ({ equipment }: { equipment: EquipmentDataType }) => {
+    const fallbackImage = "/images/gear-0.webp";
+  
 
     return (
         <Card className="marketplace-equipment-card group gap-0 overflow-hidden rounded-2xl p-0 transition-all duration-300 hover:-translate-y-1 hover:border-purple-300/50 hover:shadow-xl hover:shadow-purple-950/30 [&[data-slot=card]]:[gap:0] [&[data-slot=card]]:[padding:0] [&[data-slot=card]]:[border-color:#c4a5ff38] [&[data-slot=card]]:[background:radial-gradient(130%_80%_at_0%_0%,#a855f726,transparent_60%),radial-gradient(100%_90%_at_100%_100%,#c084fc1c,transparent_58%),linear-gradient(145deg,#27203de8_0%,#171421f2_58%,#111a24ed_100%)] [&[data-slot=card]]:[box-shadow:inset_0_1px_0_#ffffff12,0_14px_36px_#02061766] [&[data-slot=card]]:[backdrop-filter:blur(18px)_saturate(140%)] [&:hover]:[border-color:#bda4ff9c] [&:hover]:[box-shadow:inset_0_1px_0_#ffffff1b,0_20px_46px_#170e3280]">
@@ -30,18 +33,19 @@ const EquipmentCard = ({ equipment }: { equipment: EquipmentDataType }) => {
             <div className="relative h-44 sm:h-48 overflow-hidden bg-[#272044]">
 
                 <Image
-                    src={equipment.image}
-                    alt={equipment.name}
+                    src={equipment.thumbnail}
+                    alt={equipment?.name}
                     fill
                     sizes="(max-width: 640px) 100vw, (max-width: 1024px) 50vw, 33vw"
                     className="object-cover group-hover:scale-105 transition-transform duration-500"
+                   
                 />
 
                 {/* Image Overlay */}
                 <div className="absolute inset-0 bg-gradient-to-t from-black/60 via-transparent to-transparent" />
 
                 {/* Category */}
-                <Badge className="absolute top-3 left-3 bg-[#09090B]/80 text-purple-200 border border-purple-400/30 backdrop-blur-md">
+                <Badge className="absolute top-3 left-3 bg-transparent text-purple-200! border border-purple-200/30 backdrop-blur-md">
                     {equipment.category}
                 </Badge>
 
@@ -58,10 +62,10 @@ const EquipmentCard = ({ equipment }: { equipment: EquipmentDataType }) => {
 
                 {/* Price */}
                 <div className="absolute bottom-3 left-3">
-                    <p className="text-white text-xl font-bold">
-                        ৳{equipment.rentalPrice.toLocaleString("en-BD")}
-                        <span className="text-xs font-normal text-gray-300">
-                            {" "}/ {equipment.rentalType.toLowerCase()}
+                    <p className="text-white! text-xl font-bold">
+                        ${equipment?.price}
+                        <span className="text-xs font-normal text-gray-300!">
+                            {" "}/ {equipment?.fileType}
                         </span>
                     </p>
                 </div>
@@ -87,12 +91,12 @@ const EquipmentCard = ({ equipment }: { equipment: EquipmentDataType }) => {
 
 
                 {/* Location and Quantity */}
-                <div className="flex flex-wrap items-center justify-between gap-3 text-sm">
+              {/*   <div className="flex flex-wrap items-center justify-between gap-3 text-sm">
 
                     <div className="flex items-center gap-1.5 text-[#A1A1AA] min-w-0">
                         <MapPin size={15} className="text-[#d8b4fe] shrink-0" />
                         <span className="truncate">
-                            {equipment.location}
+                            {equipment.}
                         </span>
                     </div>
 
@@ -101,7 +105,7 @@ const EquipmentCard = ({ equipment }: { equipment: EquipmentDataType }) => {
                         <span>{equipment.availableQuantity} units</span>
                     </div>
 
-                </div>
+                </div> */}
 
 
                 {/* Divider */}

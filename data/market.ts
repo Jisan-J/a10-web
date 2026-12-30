@@ -1,11 +1,12 @@
 import type { IconType } from 'react-icons'
 import { FaHardHat, FaTractor } from 'react-icons/fa'
-import { FiCamera, FiCpu, FiTruck, FiVolume2 } from 'react-icons/fi'
+import { FiCpu, FiTruck, FiVolume2 } from 'react-icons/fi'
 
 export type Category = [name: string, icon: IconType]
 export const categories: Category[] = [
   ['Construction', FaHardHat], ['Transportation', FiTruck],
   ['Agriculture', FaTractor], ['Electronics', FiCpu], ['Event Equipment', FiVolume2],
+  ['Electrical', FiCpu], ['Industrial', FaHardHat], ['Technology', FiCpu], ['Tools', FiTruck],
 ]
 export type Role = 'Customer'|'Owner'|'Admin'
 export type Status = 'Approved'|'Pending'|'Rejected'

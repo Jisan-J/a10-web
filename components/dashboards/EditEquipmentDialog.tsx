@@ -28,27 +28,10 @@ import { Textarea } from "@/components/ui/textarea";
 import { Button } from "@/components/ui/button";
 
 import { Pencil } from "lucide-react";
+import { categories } from "@/data/market";
+import { EquipmentDataType } from "@/lib/eqtype";
 
 
-type EquipmentDataType = {
-    _id: string;
-    name: string;
-    description: string;
-    category: string;
-    rentalPrice: number;
-    rentalType: string;
-    location: string;
-    availableQuantity: number;
-    image: string;
-    owner: {
-        name: string;
-        email: string;
-        phone: string;
-        image: string;
-    };
-    termsAndConditions: string;
-    status: string;
-};
 
 
 export default function EditEquipmentDialog({
@@ -82,12 +65,10 @@ export default function EditEquipmentDialog({
             name: formData.name,
             description: formData.description,
             category: formData.category,
-            rentalPrice: formData.rentalPrice,
-            rentalType: formData.rentalType,
-            location: formData.location,
-            availableQuantity: formData.availableQuantity,
-            image: formData.image,
-            termsAndConditions: formData.termsAndConditions,
+            rentalPrice: formData.price,
+            rentalType: formData.fileType,
+         
+            image: formData.seller?.image,
         };
 
         try {
@@ -182,11 +163,11 @@ export default function EditEquipmentDialog({
                             </SelectTrigger>
 
                             <SelectContent className="glass [&]:[border:1px_solid_#d9ceff2e] [&]:[border-radius:14px] [&]:[background:radial-gradient(125%_90%_at_0%_0%,#a56eff20,transparent_58%),radial-gradient(105%_90%_at_100%_100%,#e879f914,transparent_62%),linear-gradient(145deg,#282541b8_0%,#171725b8_54%,#121a27c2_100%)] [&]:[box-shadow:inset_0_1px_0_#ffffff16,0_16px_42px_#05061145] [&]:[backdrop-filter:blur(22px)_saturate(155%)] [&[data-slot=card]]:[padding-block:0] [&[data-slot=card]]:[gap:0] [&.padded[data-slot=card]]:[padding:clamp(16px,3vw,30px)] [&.info-card[data-slot=card]]:[padding:18px] [&.metric[data-slot=card]]:[padding:15px] [&.metric[data-slot=card]]:[gap:12px] [&.metric[data-slot=card]]:[flex-direction:row] [&.filters[data-slot=card]]:[padding:15px] [&.filters[data-slot=card]]:[gap:12px] [&.filters[data-slot=card]]:[display:grid] [&:not(.catalog-filter-card)]:[border-color:#e0d8ff3b] [&:not(.catalog-filter-card)]:[background:radial-gradient(125%_90%_at_0%_0%,#a56eff29,transparent_58%),radial-gradient(105%_90%_at_100%_100%,#e879f91c,transparent_62%),linear-gradient(145deg,#393253a8_0%,#202139a8_54%,#142333b8_100%)] [&:not(.catalog-filter-card)]:[box-shadow:inset_0_1px_0_#ffffff24,inset_0_-1px_0_#ffffff08,0_16px_42px_#05061150] [&:not(.catalog-filter-card)]:[backdrop-filter:blur(24px)_saturate(170%)] [&.category-card:hover]:[border-color:#bca2ff9c] [&.category-card:hover]:[background:radial-gradient(120%_90%_at_0%_0%,#b77bff42,transparent_58%),radial-gradient(100%_90%_at_100%_100%,#e879f925,transparent_62%),linear-gradient(145deg,#45365fb8,#1c263bb8)] [&.category-card]:[white-space:normal] [&.category-card]:[height:auto]">
-                                <SelectItem value="Construction">Construction</SelectItem>
-                                <SelectItem value="Transportation">Transportation</SelectItem>
-                                <SelectItem value="Electronics">Electronics</SelectItem>
-                                <SelectItem value="Technology">Technology</SelectItem>
-                                <SelectItem value="Agriculture">Agriculture</SelectItem>
+                                {categories.map(([name]) => (
+                                    <SelectItem key={name} value={name}>
+                                        {name}
+                                    </SelectItem>
+                                ))}
                             </SelectContent>
                         </Select>
                     </div>
@@ -201,7 +182,7 @@ export default function EditEquipmentDialog({
                         <Input
                             type="number"
                             name="rentalPrice"
-                            value={formData.rentalPrice}
+                            value={formData.price}
                             onChange={handleChange}
                             className="bg-[#09090B]/70 border-white/15 text-white"
                         />
@@ -215,7 +196,7 @@ export default function EditEquipmentDialog({
                         </label>
 
                         <Select
-                            value={formData.rentalType}
+                            value={formData.fileType}
                             onValueChange={(value) =>
                                 setFormData((prev) => ({
                                     ...prev,
@@ -238,34 +219,10 @@ export default function EditEquipmentDialog({
 
 
                     {/* Location */}
-                    <div className="space-y-2">
-                        <label className="text-sm text-gray-300">
-                            Location
-                        </label>
-
-                        <Input
-                            name="location"
-                            value={formData.location}
-                            onChange={handleChange}
-                            className="bg-[#09090B]/70 border-white/15 text-white"
-                        />
-                    </div>
+       
 
 
-                    {/* Available Quantity */}
-                    <div className="space-y-2">
-                        <label className="text-sm text-gray-300">
-                            Available Quantity
-                        </label>
 
-                        <Input
-                            type="number"
-                            name="availableQuantity"
-                            value={formData.availableQuantity}
-                            onChange={handleChange}
-                            className="bg-[#09090B]/70 border-white/15 text-white"
-                        />
-                    </div>
 
 
                     {/* Image URL */}
@@ -276,7 +233,7 @@ export default function EditEquipmentDialog({
 
                         <Input
                             name="image"
-                            value={formData.image}
+                            value={formData.seller?.image}
                             onChange={handleChange}
                             className="bg-[#09090B]/70 border-white/15 text-white"
                         />
@@ -300,19 +257,7 @@ export default function EditEquipmentDialog({
 
 
                     {/* Terms and Conditions */}
-                    <div className="space-y-2 sm:col-span-2">
-                        <label className="text-sm text-gray-300">
-                            Terms & Conditions
-                        </label>
-
-                        <Textarea
-                            name="termsAndConditions"
-                            value={formData.termsAndConditions}
-                            onChange={handleChange}
-                            rows={3}
-                            className="bg-[#09090B]/70 border-white/15 text-white resize-none"
-                        />
-                    </div>
+             
 
                 </div>
 

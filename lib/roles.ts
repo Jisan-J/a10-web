@@ -13,5 +13,13 @@ export function getAppRole(role?: string | null): AppRole {
 }
 
 export function getDashboardPath(role?: string | null) {
-  return `/dashboard/${getAppRole(role)}`
+  if (role === "admin") {
+    return "/dashboards/admin"
+  }
+
+  if (role === "owner" || role === "seller") {
+    return "/dashboards/owner"
+  }
+
+  return "/dashboards/customer"
 }

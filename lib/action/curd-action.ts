@@ -42,8 +42,7 @@ export const approveEquipment = async (id: string) => {
   return data;
 };
 
-// Reject Equipment
-export const rejectEquipment = async (id: string) => {
+export const deleteEquipment = async (id: string) => {
   const response = await fetch(
     `${BASE_URL}/equipments/${id}`,
     {
@@ -54,7 +53,7 @@ export const rejectEquipment = async (id: string) => {
   const data = await response.json();
 
   if (!response.ok) {
-    throw new Error("Failed to reject equipment");
+    throw new Error("Failed to delete equipment");
   }
 
   return data;

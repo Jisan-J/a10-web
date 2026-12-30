@@ -17,6 +17,7 @@ import { Button } from "@/components/ui/button"
 import { Card, CardContent } from "@/components/ui/card"
 import { Input } from "@/components/ui/input"
 import { Textarea } from "@/components/ui/textarea"
+import { useSession } from "@/lib/auth-client"
 import type { EquipmentDataType } from "@/lib/eqtype"
 import {
   PENDING_BOOKING_STORAGE_KEY,
@@ -30,6 +31,7 @@ export function EquipmentBookingPanel({
 }){
   const [quantity, setQuantity] = useState(1)
   const router = useRouter()
+  const { data: session, isPending } = useSession()
 
   const isAvailable = equipment.status === "approved"
   const maxQuantity = Math.max(1, equipment.availableQuantity)
@@ -54,6 +56,15 @@ const handleBooking = async (
   event: React.FormEvent<HTMLFormElement>
 ) => {
   event.preventDefault()
+
+  if (isPending) return
+
+  if (!session?.user) {
+    router.push(
+      `/login?callbackURL=${encodeURIComponent(`/equipment/${equipment._id}`)}`,
+    )
+    return
+  }
 
   try {
     const form = event.currentTarget

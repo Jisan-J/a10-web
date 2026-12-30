@@ -34,263 +34,210 @@ const EquipmentDetails = async ({
                     <EquipmentBackButton />
                 </div>
 
-                <div className="grid grid-cols-1 lg:grid-cols-3 gap-6 lg:gap-8">
+                <div className="flex justify-center">
 
                     {/* LEFT SIDE - EQUIPMENT DETAILS */}
-                    <div className="lg:col-span-2 space-y-6">
 
-                        {/* Main Equipment Card */}
-                        <Card className="equipment-detail-main-card overflow-hidden rounded-2xl">
+                    {/* Main Equipment Card */}
+                    <Card className="w-full grid grid-cols-1 md:grid-cols-2 equipment-detail-main overflow-hidden rounded-2xl">
+   {/* Equipment Image */}
 
-                            <CardContent className="p-4 sm:p-6 space-y-6">
 
-                                {/* Equipment Image */}
-                                <div className="equipment-detail-image relative w-full h-64 sm:h-80 lg:h-[380px] overflow-hidden rounded-xl bg-[#272044]">
 
+                        <CardContent>
+                            <div className="equipment-detail-image relative w-full h-64 sm:h-80 lg:h-[380px] overflow-hidden rounded-xl bg-[#272044]">
+
+                                {equipment.previewImages[0] && (
                                     <Image
-                                        src={equipment.image}
+                                        src={equipment.previewImages[0]}
                                         alt={equipment.name}
                                         fill
                                         priority
                                         sizes="(max-width: 1024px) 100vw, 66vw"
                                         className="object-cover"
                                     />
+                                )}
 
-                                    <div className="absolute inset-0 bg-gradient-to-t from-black/40 to-transparent" />
+                                <div className="absolute inset-0 bg-gradient-to-t from-black/40 to-transparent" />
 
-                                </div>
+                            </div>
+                        </CardContent>
+                        <CardContent className="p-4 sm:p-6 space-y-6">
+                         
 
+                            {/* Category and Status */}
+                            <div className="flex flex-wrap items-center gap-2">
 
-                                {/* Category and Status */}
-                                <div className="flex flex-wrap items-center gap-2">
+                                <Badge className="bg-purple-500/10 text-purple-300 border border-purple-400/20">
+                                    {equipment.category}
+                                </Badge>
 
-                                    <Badge className="bg-purple-500/10 text-purple-300 border border-purple-400/20">
-                                        {equipment.category}
-                                    </Badge>
+                                <Badge className={
+                                    isAvailable
+                                        ? "bg-emerald-500/10 text-emerald-300 border border-emerald-400/20"
+                                        : "bg-amber-500/10 text-amber-300 border border-amber-400/20"
+                                }>
+                                    {isAvailable ? "Available" : equipment.status}
+                                </Badge>
 
-                                    <Badge className={
-                                        isAvailable
-                                            ? "bg-emerald-500/10 text-emerald-300 border border-emerald-400/20"
-                                            : "bg-amber-500/10 text-amber-300 border border-amber-400/20"
-                                    }>
-                                        {isAvailable ? "Available" : equipment.status}
-                                    </Badge>
+                                <Badge className="bg-[#a855f7]/10 text-[#e9d5ff] border border-[#d8b4fe]/20">
+                                    {equipment.fileType} Rental
+                                </Badge>
 
-                                    <Badge className="bg-[#a855f7]/10 text-[#e9d5ff] border border-[#d8b4fe]/20">
-                                        {equipment.rentalType} Rental
-                                    </Badge>
+                            </div>
 
-                                </div>
 
+                            {/* Equipment Name */}
+                            <div className="space-y-2">
 
-                                {/* Equipment Name */}
-                                <div className="space-y-2">
+                                <h1 className="text-2xl sm:text-3xl lg:text-4xl font-extrabold text-white">
+                                    {equipment.name}
+                                </h1>
 
-                                    <h1 className="text-2xl sm:text-3xl lg:text-4xl font-extrabold text-white">
-                                        {equipment.name}
-                                    </h1>
+                            </div>
 
-                                    <p className="flex items-center gap-2 text-sm text-[#A1A1AA]">
-                                        <MapPin size={16} className="text-[#d8b4fe] shrink-0" />
-                                        {equipment.location}
-                                    </p>
 
-                                </div>
+                            {/* Specifications */}
+                            <div className="space-y-4">
 
+                                <h2 className="text-lg font-bold text-white">
+                                    Equipment Specifications
+                                </h2>
 
-                                <div className="border-t border-white/10" />
+                                <div className="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-3 gap-3">
 
+                                    {/* Category */}
+                                    <div className="equipment-detail-tile rounded-xl p-4 space-y-2">
+                                        <p className="text-[11px] uppercase tracking-wider text-[#A1A1AA]">
+                                            Category
+                                        </p>
 
-                                {/* Description */}
-                                <div className="space-y-3">
+                                        <p className="text-sm font-semibold text-white">
+                                            {equipment.category}
+                                        </p>
 
-                                    <h2 className="text-lg font-bold text-white">
-                                        Description
-                                    </h2>
+                                        <p className="text-[11px] uppercase tracking-wider text-[#A1A1AA]">
+                                            Product Type
+                                        </p>
 
-                                    <p className="text-sm sm:text-base leading-7 text-[#A1A1AA]">
-                                        {equipment.description}
-                                    </p>
+                                        <p className="text-sm font-semibold text-white">
+                                            {equipment.fileType}
+                                        </p>
+                                        <p className="text-[11px] uppercase tracking-wider text-[#A1A1AA]">
+                                            Rating
+                                        </p>
 
-                                </div>
-
-
-                                <div className="border-t border-white/10" />
-
-
-                                {/* Specifications */}
-                                <div className="space-y-4">
-
-                                    <h2 className="text-lg font-bold text-white">
-                                        Equipment Specifications
-                                    </h2>
-
-                                    <div className="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-3 gap-3">
-
-                                        {/* Category */}
-                                        <div className="equipment-detail-tile rounded-xl p-4 space-y-2">
-                                            <p className="text-[11px] uppercase tracking-wider text-[#A1A1AA]">
-                                                Category
-                                            </p>
-
-                                            <p className="text-sm font-semibold text-white">
-                                                {equipment.category}
-                                            </p>
-                                        </div>
-
-
-                                        {/* Available Stock */}
-                                        <div className="equipment-detail-tile rounded-xl p-4 space-y-2">
-                                            <p className="text-[11px] uppercase tracking-wider text-[#A1A1AA]">
-                                                Available Stock
-                                            </p>
-
-                                            <p className="text-sm font-semibold text-emerald-300">
-                                                {equipment.availableQuantity} Units
-                                            </p>
-                                        </div>
-
-
-                                        {/* Rental Price */}
-                                        <div className="equipment-detail-tile rounded-xl p-4 space-y-2">
-                                            <p className="text-[11px] uppercase tracking-wider text-[#A1A1AA]">
-                                                Rental Rate
-                                            </p>
-
-                                            <p className="text-sm font-semibold text-[#d8b4fe]">
-                                                ৳{equipment.rentalPrice.toLocaleString("en-BD")} / {equipment.rentalType}
-                                            </p>
-                                        </div>
-
-
-                                        {/* Rental Type */}
-                                        <div className="equipment-detail-tile rounded-xl p-4 space-y-2">
-                                            <p className="text-[11px] uppercase tracking-wider text-[#A1A1AA]">
-                                                Rental Type
-                                            </p>
-
-                                            <p className="text-sm font-semibold text-white">
-                                                {equipment.rentalType}
-                                            </p>
-                                        </div>
-
-
-                                        {/* Location */}
-                                        <div className="equipment-detail-tile rounded-xl p-4 space-y-2 sm:col-span-2 md:col-span-2">
-                                            <p className="text-[11px] uppercase tracking-wider text-[#A1A1AA]">
-                                                Location
-                                            </p>
-
-                                            <p className="text-sm font-semibold text-white">
-                                                {equipment.location}
-                                            </p>
-                                        </div>
-
-                                    </div>
-
-                                </div>
-
-
-                                <div className="border-t border-white/10" />
-
-
-                                {/* Owner Information */}
-                                <div className="space-y-4">
-
-                                    <h2 className="text-lg font-bold text-white">
-                                        Owner Information
-                                    </h2>
-
-                                    <div className="equipment-detail-tile flex flex-col sm:flex-row sm:items-center justify-between gap-4 rounded-xl p-4">
-
-                                        <div className="flex items-center gap-3 min-w-0">
-
-                                            <div className="relative w-12 h-12 rounded-full overflow-hidden border border-purple-400/30 shrink-0">
-                                                <Image
-                                                    src={equipment.owner.image}
-                                                    alt={equipment.owner.name}
-                                                    fill
-                                                    sizes="48px"
-                                                    className="object-cover"
-                                                />
-                                            </div>
-
-                                            <div className="min-w-0 space-y-1">
-
-                                                <p className="font-bold text-white truncate">
-                                                    {equipment.owner.name}
-                                                </p>
-
-                                                <p className="text-xs text-[#A1A1AA] flex items-center gap-1.5 truncate">
-                                                    <Mail size={13} />
-                                                    {equipment.owner.email}
-                                                </p>
-
-                                                <p className="text-xs text-[#A1A1AA] flex items-center gap-1.5">
-                                                    <Phone size={13} />
-                                                    {equipment.owner.phone}
-                                                </p>
-
-                                            </div>
-
-                                        </div>
-
-                                        <div className="flex w-full flex-col items-start gap-2 sm:w-auto sm:items-end">
-                                            <Badge className="bg-purple-500/10 text-purple-300 border border-purple-400/20 w-fit">
-                                                <ShieldCheck size={13} className="mr-1" />
-                                                Equipment Owner
-                                            </Badge>
-
-                                            <Button
-                                                asChild
-                                                size="sm"
-                                                className="equipment-request-button rounded-lg text-white"
-                                            >
-                                                <Link
-                                                    href={`/equipment?ownerEmail=${encodeURIComponent(equipment.owner.email)}&ownerName=${encodeURIComponent(equipment.owner.name)}`}
-                                                >
-                                                    View all equipment
-                                                    <ArrowRight size={15} className="ml-1" />
-                                                </Link>
-                                            </Button>
-                                        </div>
-
-                                    </div>
-
-                                </div>
-
-
-                                {/* Terms and Conditions */}
-                                <div className="space-y-3">
-
-                                    <h2 className="text-lg font-bold text-white">
-                                        Terms & Conditions
-                                    </h2>
-
-                                    <div className="equipment-detail-tile rounded-xl p-4">
-
-                                        <p className="text-sm leading-6 text-[#A1A1AA]">
-                                            {equipment.termsAndConditions}
+                                        <p className="text-sm font-semibold text-white">
+                                            {equipment?.rating}
                                         </p>
 
                                     </div>
 
+                                    {/* Rental Price */}
+                                    <div className="rounded-xl p-4 ">
+                                        <p className="text-[11px] uppercase tracking-wider text-[#A1A1AA]">
+                                            Product Rate
+                                        </p>
+
+                                        <div className="text-2xl font-extrabold ">
+                                            ${equipment?.price}
+                                            <div className="w-full flex justify-center  my-5">
+
+                                                <Button className="w-full font-extrabold text-white!">Buy</Button>
+                                            </div>
+                                        </div>
+                                    </div>
+
+
+                                    {/* Rental Type */}
+
+
+
+                                    {/* Location */}
+
+
                                 </div>
 
-                            </CardContent>
+                            </div>
 
-                        </Card>
 
-                    </div>
+                            <div className="border-t border-white/10" />
+
+
+                            {/* Owner Information */}
+                            <div className="space-y-4">
+
+                                <h2 className="text-lg font-bold text-white">
+                                    Owner Information
+                                </h2>
+
+                                <div className="equipment-detail-tile flex flex-col sm:flex-row sm:items-center justify-between gap-4 rounded-xl p-4">
+
+                                    <div className="flex items-center gap-3 min-w-0">
+
+                                        <div className="relative w-12 h-12 rounded-full overflow-hidden border border-purple-400/30 shrink-0">
+                                            <Image
+                                                src={equipment?.seller?.image}
+                                                alt={equipment?.seller?.name}
+                                                fill
+                                                sizes="48px"
+                                                className="object-cover"
+                                            />
+                                        </div>
+
+                                        <div className="min-w-0 space-y-1">
+
+                                            <p className="font-bold text-white truncate">
+                                                {equipment?.seller?.name}
+                                            </p>
+
+                                            <p className="text-xs text-[#A1A1AA] flex items-center gap-1.5 truncate">
+                                                <Mail size={13} />
+                                                {equipment?.seller?.email}
+                                            </p>
+                                        </div>
+
+                                    </div>
+
+                                    <div className="flex w-full flex-col items-start gap-2 sm:w-auto sm:items-end">
+                                        <Badge className="bg-purple-500/10 text-purple-300 border border-purple-400/20 w-fit">
+                                            <ShieldCheck size={13} className="mr-1" />
+                                            Product Owner
+                                        </Badge>
+
+                                        <Button
+                                            asChild
+                                            size="sm"
+                                            className="equipment-request-button rounded-lg text-white"
+                                        >
+                                            <Link
+                                                href={`/equipment?email=${encodeURIComponent(equipment?.seller?.email)}&ownerName=${encodeURIComponent(equipment?.seller?.name)}`}
+                                            >
+                                                View all equipment
+                                                <ArrowRight size={15} className="ml-1" />
+                                            </Link>
+                                        </Button>
+                                    </div>
+
+                                </div>
+
+                            </div>
+
+
+                        </CardContent>
+
+                    </Card>
+
+
 
 
                     {/* RIGHT SIDE - RENTAL BOOKING */}
-                    <div className="lg:col-span-1">
+                    {/*    <div className="lg:col-span-1">
                         <EquipmentBookingPanel
                             equipment={equipment}
                         />
                     </div>
-
+ */}
                 </div>
 
             </div>

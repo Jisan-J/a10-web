@@ -229,18 +229,27 @@ export function PixelmartOverviewCharts({
   )
 }
 
-export function PixelmartSellerCharts({
+type RentalBookingChartsProps = Pick<
+  SellerOverviewData,
+  "monthlySales" | "monthlyEarnings" | "bestSellingProducts"
+> & {
+  audience?: "owner" | "customer"
+}
+
+export function RentalBookingCharts({
   monthlySales,
   monthlyEarnings,
   bestSellingProducts,
-}: Pick<
-  SellerOverviewData,
-  "monthlySales" | "monthlyEarnings" | "bestSellingProducts"
->) {
+  audience = "owner",
+}: RentalBookingChartsProps) {
+  const isCustomer = audience === "customer"
+
   return (
-    <div className="grid gap-5 xl:grid-cols-2">
+    <div className="mb-5 grid gap-5 xl:grid-cols-2">
       <section className="rounded-2xl border border-slate-200 bg-white p-5 shadow-sm">
-        <h2 className="text-lg font-semibold text-slate-900">Monthly sales</h2>
+        <h2 className="text-lg font-semibold text-slate-900">
+          {isCustomer ? "My monthly rentals" : "Monthly bookings"}
+        </h2>
         {monthlySales.length > 0 ? (
           <div className="mt-4 h-[280px]">
             <ResponsiveContainer width="100%" height="100%">
@@ -250,7 +259,7 @@ export function PixelmartSellerCharts({
                 <YAxis allowDecimals={false} tickLine={false} axisLine={false} />
                 <Tooltip
                   contentStyle={tooltipStyle}
-                  formatter={(value) => [`${value}`, "Sales"]}
+                  formatter={(value) => [`${value}`, "Bookings"]}
                 />
                 <Bar
                   dataKey="sales"
@@ -262,14 +271,14 @@ export function PixelmartSellerCharts({
           </div>
         ) : (
           <p className="grid h-[280px] place-items-center text-sm text-slate-500">
-            No sales history is available.
+            No paid booking history is available.
           </p>
         )}
       </section>
 
       <section className="rounded-2xl border border-slate-200 bg-white p-5 shadow-sm">
         <h2 className="text-lg font-semibold text-slate-900">
-          Monthly earnings
+          {isCustomer ? "My rental spending" : "Monthly earnings"}
         </h2>
         {monthlyEarnings.length > 0 ? (
           <div className="mt-4 h-[280px]">
@@ -287,8 +296,8 @@ export function PixelmartSellerCharts({
                 <Tooltip
                   contentStyle={tooltipStyle}
                   formatter={(value) => [
-                    `$${Number(value).toLocaleString()}`,
-                    "Earnings",
+                    `৳${Number(value).toLocaleString()}`,
+                    isCustomer ? "Spending" : "Earnings",
                   ]}
                 />
                 <Area
@@ -303,14 +312,16 @@ export function PixelmartSellerCharts({
           </div>
         ) : (
           <p className="grid h-[280px] place-items-center text-sm text-slate-500">
-            No verified earnings history is available.
+            {isCustomer
+              ? "No paid rental history is available."
+              : "No paid booking history is available."}
           </p>
         )}
       </section>
 
       <section className="rounded-2xl border border-slate-200 bg-white p-5 shadow-sm xl:col-span-2">
         <h2 className="text-lg font-semibold text-slate-900">
-          Best-selling products
+          {isCustomer ? "My most rented equipment" : "Most rented equipment"}
         </h2>
         {bestSellingProducts.length > 0 ? (
           <div className="mt-4 h-[280px]">
@@ -325,7 +336,7 @@ export function PixelmartSellerCharts({
                 <YAxis type="category" dataKey="name" width={220} />
                 <Tooltip
                   contentStyle={tooltipStyle}
-                  formatter={(value) => [`${value}`, "Sales"]}
+                  formatter={(value) => [`${value}`, "Units rented"]}
                 />
                 <Bar dataKey="sales" fill="#7057d9" radius={[0, 7, 7, 0]} />
               </BarChart>
@@ -333,10 +344,19 @@ export function PixelmartSellerCharts({
           </div>
         ) : (
           <p className="py-12 text-center text-sm text-slate-500">
-            No sales history is available.
+            No paid booking history is available.
           </p>
         )}
       </section>
     </div>
   )
+}
+
+export function PixelmartSellerCharts(
+  props: Pick<
+    SellerOverviewData,
+    "monthlySales" | "monthlyEarnings" | "bestSellingProducts"
+  >
+) {
+  return <RentalBookingCharts {...props} audience="owner" />
 }

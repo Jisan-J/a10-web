@@ -52,7 +52,7 @@ import { CreateEquipment } from "./create-equipment";
 import { PendingEquipmentTable } from "./PendingEquipmentTable";
 import { getCustomerBookings } from "@/lib/api/booking";
 import RemovedEquipmentDialog from "./remove-booking-item";
-import { PixelmartAdminOverview } from "./pixelmart-admin-overview";
+import { GearGridOverviewCharts } from "./geargrid-overview-charts";
 
 export default async function AdminDashboard() {
 
@@ -61,6 +61,25 @@ export default async function AdminDashboard() {
     const users = await getUsers();
     const rentals: EquipmentDataType[] = await getEquipments();
     const pendingEquipments: EquipmentDataType[] = await getPendingEquipments();
+    const equipmentByCategory = [
+        ...rentals,
+        ...pendingEquipments,
+    ].reduce<{ category: string; count: number }[]>((counts, equipment) => {
+        const category = equipment.category || "Uncategorized";
+        const existingCategory = counts.find((item) => item.category === category);
+
+        if (existingCategory) {
+            existingCategory.count += 1;
+        } else {
+            counts.push({ category, count: 1 });
+        }
+
+        return counts;
+    }, []);
+    const equipmentByStatus = [
+        { status: "Approved", count: rentals.length },
+        { status: "Pending", count: pendingEquipments.length },
+    ];
 
     const session = await auth.api.getSession({
         headers: await headers(),
@@ -186,7 +205,10 @@ export default async function AdminDashboard() {
                             value="overview"
                             className="mt-0 w-full outline-none focus-visible:ring-0"
                         >
-                            <PixelmartAdminOverview />
+                            <GearGridOverviewCharts
+                                equipmentByCategory={equipmentByCategory}
+                                equipmentByStatus={equipmentByStatus}
+                            />
                         </TabsContent>
 
                         <TabsContent

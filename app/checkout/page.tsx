@@ -4,7 +4,7 @@ import { CheckoutPaymentForm } from "@/components/checkout-payment-form"
 import { getSingleEquipment } from "@/lib/api/equipments"
 import { BDT_PER_USD, bdtToUsdCents } from "@/lib/checkout-pricing"
 import type { EquipmentDataType } from "@/lib/eqtype"
-import { MarketplaceCheckoutPage } from "@/components/marketplace/checkout-page"
+import { redirect } from "next/navigation"
 
 export default async function CheckoutPage({
     searchParams,
@@ -22,7 +22,7 @@ export default async function CheckoutPage({
         : params.equipmentId
 
     if (!equipmentId) {
-        return <MarketplaceCheckoutPage />
+        redirect("/equipment")
     }
 
     const quantityValue = Array.isArray(params.quantity)

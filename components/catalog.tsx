@@ -4,7 +4,6 @@
 import { useRouter, usePathname, useSearchParams } from "next/navigation";
 import { useState } from "react";
 
-import { categories } from "@/data/market";
 import { FiSearch } from "react-icons/fi";
 import { Card } from "@/components/ui/card";
 import { Input } from "@/components/ui/input";
@@ -20,7 +19,17 @@ type CatalogParams = {
     ownerName?: string;
 };
 
-export function Catalog({ params }: { params: CatalogParams }) {
+type CatalogProps = {
+    params: CatalogParams;
+    categories: string[];
+    rentalTypes: string[];
+};
+
+export function Catalog({
+    params,
+    categories,
+    rentalTypes,
+}: CatalogProps) {
 
     const router = useRouter();
     const pathname = usePathname();
@@ -76,7 +85,7 @@ export function Catalog({ params }: { params: CatalogParams }) {
 
                     <p className="eyebrow [&]:[display:flex] [&]:[width:fit-content] [&]:[align-items:center] [&]:[gap:8px] [&]:[font-weight:800] [&]:[font-size:14px] [&]:[letter-spacing:.105em] [&]:[line-height:1.3] [&]:[color:#cebaff] [&_i]:[width:6px] [&_i]:[height:6px] [&_i]:[background:#d8a1ff] [&_i]:[border-radius:50%] [&_i]:[flex:none] [&_i]:[box-shadow:0_0_9px_#d8a1ff99] max-[680px]:[&]:[letter-spacing:.075em]">
                         <i />
-                        THE MARKETPLACE
+                        EQUIPMENT RENTALS
                     </p>
 
                     <h1 className="screen-title">
@@ -139,7 +148,7 @@ export function Catalog({ params }: { params: CatalogParams }) {
                             All categories
                         </option>
 
-                        {categories.map(([category]) => (
+                        {categories.map((category) => (
 
                             <option
                                 key={category}
@@ -171,17 +180,11 @@ export function Catalog({ params }: { params: CatalogParams }) {
                             Any period
                         </option>
 
-                        <option value="Daily">
-                            Daily
-                        </option>
-
-                        <option value="Weekly">
-                            Weekly
-                        </option>
-
-                        <option value="Monthly">
-                            Monthly
-                        </option>
+                        {rentalTypes.map((rentalType) => (
+                            <option key={rentalType} value={rentalType}>
+                                {rentalType}
+                            </option>
+                        ))}
 
                     </select>
 
@@ -205,19 +208,19 @@ export function Catalog({ params }: { params: CatalogParams }) {
                         </option>
 
                         <option value="0-5k">
-                            0 - 5K
+                            ৳0 - ৳5,000
                         </option>
 
                         <option value="5k-10k">
-                            5K - 10K
+                            ৳5,000 - ৳10,000
                         </option>
 
                         <option value="10k-20k">
-                            10K - 20K
+                            ৳10,000 - ৳20,000
                         </option>
 
                         <option value="20k+">
-                            20K+
+                            ৳20,000+
                         </option>
 
                     </select>
@@ -278,15 +281,11 @@ export function Catalog({ params }: { params: CatalogParams }) {
                     {/* Sorting */}
                     <select
                         aria-label="Sort equipment"
-                        value={params.sort || "all"}
+                        value={params.sort || "recent"}
                         onChange={(e) =>
                             updateFilter("sort", e.target.value)
                         }
                     >
-
-                        <option value="all">
-                            Featured
-                        </option>
 
                         <option value="low-to-high">
                             Price: low to high

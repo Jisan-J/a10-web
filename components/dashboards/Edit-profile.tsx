@@ -1,6 +1,10 @@
 
 "use client";
 
+import { useState } from "react";
+import type { FormEvent } from "react";
+import { useRouter } from "next/navigation";
+import { toast } from "sonner";
 import { Button } from "@/components/ui/button";
 import {
   Dialog,
@@ -18,22 +22,57 @@ import {
   AvatarImage,
 } from "@/components/ui/avatar";
 import { Pencil } from "lucide-react";
+import { updateProfile } from "@/lib/action/curd-action";
 
 type EditProfileDialogProps = {
   user: {
     name?: string;
     image?: string | null;
-    email?:string;
-    phone?:number;
+    email?: string;
   };
 };
 
 export default function EditProfileDialog({
   user,
 }: EditProfileDialogProps) {
+  const router = useRouter();
+  const [open, setOpen] = useState(false);
+  const [saving, setSaving] = useState(false);
+
+  const handleSubmit = async (event: FormEvent<HTMLFormElement>) => {
+    event.preventDefault();
+
+    if (!user.email) {
+      toast.error("Your account email is unavailable.");
+      return;
+    }
+
+    const formData = new FormData(event.currentTarget);
+    const name = String(formData.get("name") || "").trim();
+    const image = String(formData.get("image") || "").trim();
+
+    if (!name) {
+      toast.error("Please enter your name.");
+      return;
+    }
+
+    setSaving(true);
+    try {
+      await updateProfile({ email: user.email, name, image });
+      toast.success("Profile updated.");
+      setOpen(false);
+      router.refresh();
+    } catch (error) {
+      toast.error(
+        error instanceof Error ? error.message : "Could not update profile."
+      );
+    } finally {
+      setSaving(false);
+    }
+  };
 
   return (
-    <Dialog>
+    <Dialog open={open} onOpenChange={setOpen}>
       <DialogTrigger asChild>
         <Button
           variant="outline"
@@ -56,7 +95,7 @@ export default function EditProfileDialog({
           </DialogDescription>
         </DialogHeader>
 
-        <form className="space-y-5">
+        <form className="space-y-5" onSubmit={handleSubmit}>
 
           {/* Profile Image */}
           <div className="flex flex-col items-center gap-3">
@@ -91,34 +130,6 @@ export default function EditProfileDialog({
               className="bg-white/5 border-white/15 text-white placeholder:text-gray-500 focus-visible:ring-purple-500"
             />
           </div>
-          {/* Email */}
-          <div className="space-y-2">
-            <Label htmlFor="email">Email</Label>
-
-            <Input
-              id="email"
-              name="email"
-              type="email"
-              defaultValue={user?.email || ""}
-              placeholder="Enter your full name"
-              className="bg-white/5 border-white/15 text-white placeholder:text-gray-500 focus-visible:ring-purple-500"
-            />
-          </div>
-
-        {/* Number */}
-          <div className="space-y-2">
-            <Label htmlFor="email">Phone</Label>
-
-            <Input
-              id="phone"
-              name="phone"
-              type="number"
-              defaultValue={user?.phone || ""}
-              placeholder="Enter your full name"
-              className="bg-white/5 border-white/15 text-white placeholder:text-gray-500 focus-visible:ring-purple-500"
-            />
-          </div>
-
           {/* Image URL */}
           <div className="space-y-2">
             <Label htmlFor="image">Profile Image URL</Label>
@@ -140,6 +151,7 @@ export default function EditProfileDialog({
             <Button
               type="button"
               variant="outline"
+              onClick={() => setOpen(false)}
               className="border-white/15 bg-transparent text-white hover:bg-white/10"
             >
               Cancel
@@ -147,9 +159,10 @@ export default function EditProfileDialog({
 
             <Button
               type="submit"
+              disabled={saving}
               className="bg-purple-600 hover:bg-purple-700 text-white"
             >
-              Save Changes
+              {saving ? "Saving..." : "Save Changes"}
             </Button>
 
           </div>

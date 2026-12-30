@@ -1,14 +1,5 @@
-import { connection } from "next/server"
+import { redirect } from "next/navigation"
 
-import { DashboardShell } from "@/components/marketplace/dashboard-shell"
-import { PixelmartSellerOverview } from "@/components/dashboards/pixelmart-seller-overview"
-
-export default async function SellerDashboardPage() {
-  await connection()
-
-  return (
-    <DashboardShell role="seller" active="Overview">
-      <PixelmartSellerOverview />
-    </DashboardShell>
-  )
+export default function SellerDashboardPage() {
+  redirect("/dashboards/owner")
 }
