@@ -122,7 +122,14 @@ export function EquipmentBookingPanel({
                                             className="equipment-request-button rounded-lg text-white"
                                         >
                                             <Link
-                                                href={`/equipment?email=${encodeURIComponent(equipment?.seller?.email)}&ownerName=${encodeURIComponent(equipment?.seller?.name)}`}
+                                                href={`/equipment?ownerEmail=${encodeURIComponent(
+                                                    equipment.owner?.email ??
+                                                        equipment.seller.email,
+                                                )}&ownerName=${encodeURIComponent(
+                                                    equipment.owner?.name ??
+                                                        equipment.seller.storeName ??
+                                                        equipment.seller.name,
+                                                )}`}
                                             >
                                                 View all equipment
                                                 <ArrowRight size={15} className="ml-1" />

@@ -7,6 +7,7 @@ import TrendingProducts from "@/components/trending-products"
 import WhyChoosePixelMart from "@/components/why-choose-pixelmart"
 import { getHomePageEquipment } from "@/lib/api/equipments"
 import type { EquipmentDataType } from "@/lib/eqtype"
+import HeroSection from "./hero-section"
 
 export async function Home() {
   await connection()
@@ -15,8 +16,10 @@ export async function Home() {
 
   return (
     <main className="shell main [&]:[margin-inline:auto] [&]:[width:min(100%_-_96px,_1280px)] [&]:[flex:1] [&]:[padding-block:38px_70px] max-[900px]:[&]:[width:calc(100%_-_48px)] max-[680px]:[&]:[width:calc(100%_-_32px)]">
-      <section className="hero glass relative overflow-hidden rounded-3xl border p-7 sm:p-12">
+      {/* Hero section */}
+      {/* <section className="hero glass relative overflow-hidden rounded-3xl border p-7 sm:p-12">
         <div className="hero-shade absolute inset-0" aria-hidden="true" />
+
         <div className="hero-copy relative z-10 max-w-2xl">
           <p className="hero-kicker inline-flex rounded-full border px-3 py-1 text-sm font-semibold">
             GearGrid equipment rentals
@@ -32,7 +35,9 @@ export async function Home() {
             Browse equipment
           </Link>
         </div>
-      </section>
+      </section> */}
+      
+      <HeroSection></HeroSection>
 
       <section className="mt-12">
         <div className="mb-5 flex flex-wrap items-end justify-between gap-3">

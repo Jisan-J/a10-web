@@ -54,7 +54,7 @@ export function Navbar() {
           <Link href="/equipment" onClick={closeMenu}>
             Products
           </Link>
-          <Link href="/about" onClick={closeMenu}>
+          <Link href="/become_seller" onClick={closeMenu}>
             Become a Seller
           </Link>
           

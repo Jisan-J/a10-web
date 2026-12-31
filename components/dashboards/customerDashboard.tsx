@@ -11,6 +11,7 @@ import {
     FiUser,
     FiActivity,
     FiShoppingCart,
+    FiBox,
 
 } from "react-icons/fi";
 import { IoAddCircleOutline } from "react-icons/io5";
@@ -56,6 +57,9 @@ import RemovedEquipmentDialog from "./remove-booking-item";
 export default async function CustomerDashboard() {
 
     const session = await auth.api.getSession({ headers: await headers() });
+    const rentals = await getCustomerBookings(
+        session?.user?.email || ""
+    );
     const bookings = await getCustomerBookings(
         session?.user?.email || ""
     );
@@ -88,7 +92,7 @@ export default async function CustomerDashboard() {
                         </p>
                     </div>
 
-                  
+
                 </header>
 
 
@@ -107,7 +111,22 @@ export default async function CustomerDashboard() {
                     <TabsList className="glass h-fit w-full lg:sticky lg:top-[92px] lg:self-start flex flex-col items-stretch justify-start gap-2 p-3 rounded-[20px] [&]:[border:1px_solid_#d9ceff2e] [&]:[border-radius:14px] [&]:[background:radial-gradient(125%_90%_at_0%_0%,#a56eff20,transparent_58%),radial-gradient(105%_90%_at_100%_100%,#e879f914,transparent_62%),linear-gradient(145deg,#282541b8_0%,#171725b8_54%,#121a27c2_100%)] [&]:[box-shadow:inset_0_1px_0_#ffffff16,0_16px_42px_#05061145] [&]:[backdrop-filter:blur(22px)_saturate(155%)] [&[data-slot=card]]:[padding-block:0] [&[data-slot=card]]:[gap:0] [&.padded[data-slot=card]]:[padding:clamp(16px,3vw,30px)] [&.info-card[data-slot=card]]:[padding:18px] [&.metric[data-slot=card]]:[padding:15px] [&.metric[data-slot=card]]:[gap:12px] [&.metric[data-slot=card]]:[flex-direction:row] [&.filters[data-slot=card]]:[padding:15px] [&.filters[data-slot=card]]:[gap:12px] [&.filters[data-slot=card]]:[display:grid] [&:not(.catalog-filter-card)]:[border-color:#e0d8ff3b] [&:not(.catalog-filter-card)]:[background:radial-gradient(125%_90%_at_0%_0%,#a56eff29,transparent_58%),radial-gradient(105%_90%_at_100%_100%,#e879f91c,transparent_62%),linear-gradient(145deg,#393253a8_0%,#202139a8_54%,#142333b8_100%)] [&:not(.catalog-filter-card)]:[box-shadow:inset_0_1px_0_#ffffff24,inset_0_-1px_0_#ffffff08,0_16px_42px_#05061150] [&:not(.catalog-filter-card)]:[backdrop-filter:blur(24px)_saturate(170%)] [&.category-card:hover]:[border-color:#bca2ff9c] [&.category-card:hover]:[background:radial-gradient(120%_90%_at_0%_0%,#b77bff42,transparent_58%),radial-gradient(100%_90%_at_100%_100%,#e879f925,transparent_62%),linear-gradient(145deg,#45365fb8,#1c263bb8)] [&.category-card]:[white-space:normal] [&.category-card]:[height:auto]">
 
                         <TabsTrigger
-                            value="rentals"
+                            value="overviews"
+                            className="w-full justify-start gap-3 px-3 py-4 rounded-xl text-base font-semibold
+              text-[#D4D4D8] bg-transparent
+              border-0 shadow-none outline-none
+              focus-visible:ring-0 focus-visible:ring-offset-0 focus-visible:outline-none
+              data-[state=active]:bg-[#49316F]
+              data-[state=active]:text-white
+              data-[state=active]:border-0
+              data-[state=active]:shadow-none
+              hover:bg-white/5 border-[#d5d0ff28]"
+                        >
+                            <FiBox size={21} />
+                            Overviews
+                        </TabsTrigger>
+                        <TabsTrigger
+                            value="purchases"
                             className="w-full justify-start gap-3 px-3 py-4 rounded-xl text-base font-semibold
               text-[#D4D4D8] bg-transparent
               border-0 shadow-none outline-none
@@ -160,9 +179,9 @@ export default async function CustomerDashboard() {
                     {/* Right Side Content */}
                     <div className="min-w-0 w-full relative">
 
-                        {/* My Rentals Content */}
+                        {/* Overviews Content */}
                         <TabsContent
-                            value="rentals"
+                            value="overviews"
                             className="mt-0 w-full outline-none focus-visible:ring-0"
                         >
                             <RentalBookingCharts
@@ -260,7 +279,7 @@ export default async function CustomerDashboard() {
                                                 </div>
 
                                             </Link>
-                                           
+
 
                                             {/* Booking Information */}
                                             <div className="flex flex-row sm:flex-col lg:flex-row gap-2 sm:justify-center shrink-0">
@@ -275,7 +294,7 @@ export default async function CustomerDashboard() {
                                                 </div>
 
                                             </div>
-                                             <div className="flex flex-row sm:flex-col lg:flex-row gap-2 sm:justify-center shrink-0">
+                                            <div className="flex flex-row sm:flex-col lg:flex-row gap-2 sm:justify-center shrink-0">
 
                                                 {/* Delete Dialog */}
                                                 <RemovedEquipmentDialog item={booking} />
@@ -290,6 +309,101 @@ export default async function CustomerDashboard() {
                                     <div className="glass text-center py-16 rounded-2xl [&]:[border:1px_solid_#d9ceff2e] [&]:[border-radius:14px] [&]:[background:radial-gradient(125%_90%_at_0%_0%,#a56eff20,transparent_58%),radial-gradient(105%_90%_at_100%_100%,#e879f914,transparent_62%),linear-gradient(145deg,#282541b8_0%,#171725b8_54%,#121a27c2_100%)] [&]:[box-shadow:inset_0_1px_0_#ffffff16,0_16px_42px_#05061145] [&]:[backdrop-filter:blur(22px)_saturate(155%)] [&[data-slot=card]]:[padding-block:0] [&[data-slot=card]]:[gap:0] [&.padded[data-slot=card]]:[padding:clamp(16px,3vw,30px)] [&.info-card[data-slot=card]]:[padding:18px] [&.metric[data-slot=card]]:[padding:15px] [&.metric[data-slot=card]]:[gap:12px] [&.metric[data-slot=card]]:[flex-direction:row] [&.filters[data-slot=card]]:[padding:15px] [&.filters[data-slot=card]]:[gap:12px] [&.filters[data-slot=card]]:[display:grid] [&:not(.catalog-filter-card)]:[border-color:#e0d8ff3b] [&:not(.catalog-filter-card)]:[background:radial-gradient(125%_90%_at_0%_0%,#a56eff29,transparent_58%),radial-gradient(105%_90%_at_100%_100%,#e879f91c,transparent_62%),linear-gradient(145deg,#393253a8_0%,#202139a8_54%,#142333b8_100%)] [&:not(.catalog-filter-card)]:[box-shadow:inset_0_1px_0_#ffffff24,inset_0_-1px_0_#ffffff08,0_16px_42px_#05061150] [&:not(.catalog-filter-card)]:[backdrop-filter:blur(24px)_saturate(170%)] [&.category-card:hover]:[border-color:#bca2ff9c] [&.category-card:hover]:[background:radial-gradient(120%_90%_at_0%_0%,#b77bff42,transparent_58%),radial-gradient(100%_90%_at_100%_100%,#e879f925,transparent_62%),linear-gradient(145deg,#45365fb8,#1c263bb8)] [&.category-card]:[white-space:normal] [&.category-card]:[height:auto]">
                                         <p className="text-[#A1A1AA]">
                                             No purchases found.
+                                        </p>
+                                    </div>
+
+                                )}
+
+                            </div>
+                        </TabsContent>
+                         <TabsContent
+                            value="purchases"
+                            className="mt-0 w-full outline-none focus-visible:ring-0"
+                            id="my-equipment-dashboard"
+                        >
+                            <div className="flex flex-col gap-4">
+
+                            { rentals.length > 0 ? (
+                                    rentals.map((rental: BookingDataType, idx: number) => (
+
+                                        <div
+                                            key={rental?._id ?? idx}
+                                            className="dashboard-equipment-card glass group flex flex-col sm:flex-row sm:items-center gap-4 sm:gap-5 rounded-2xl p-4 [&]:[transition:border-color_.2s,background_.2s,box-shadow_.2s] [&:hover]:[border-color:#bda4ff9c] [&:hover]:[background:radial-gradient(120%_90%_at_0%_0%,#b77bff42,transparent_58%),linear-gradient(145deg,#45365fb8,#1c263bb8)] [&:hover]:[box-shadow:inset_0_1px_0_#ffffff1b,0_20px_46px_#170e3280] [&]:[border:1px_solid_#d9ceff2e] [&]:[border-radius:14px] [&]:[background:radial-gradient(125%_90%_at_0%_0%,#a56eff20,transparent_58%),radial-gradient(105%_90%_at_100%_100%,#e879f914,transparent_62%),linear-gradient(145deg,#282541b8_0%,#171725b8_54%,#121a27c2_100%)] [&]:[box-shadow:inset_0_1px_0_#ffffff16,0_16px_42px_#05061145] [&]:[backdrop-filter:blur(22px)_saturate(155%)] [&[data-slot=card]]:[padding-block:0] [&[data-slot=card]]:[gap:0] [&.padded[data-slot=card]]:[padding:clamp(16px,3vw,30px)] [&.info-card[data-slot=card]]:[padding:18px] [&.metric[data-slot=card]]:[padding:15px] [&.metric[data-slot=card]]:[gap:12px] [&.metric[data-slot=card]]:[flex-direction:row] [&.filters[data-slot=card]]:[padding:15px] [&.filters[data-slot=card]]:[gap:12px] [&.filters[data-slot=card]]:[display:grid] [&:not(.catalog-filter-card)]:[border-color:#e0d8ff3b] [&:not(.catalog-filter-card)]:[background:radial-gradient(125%_90%_at_0%_0%,#a56eff29,transparent_58%),radial-gradient(105%_90%_at_100%_100%,#e879f91c,transparent_62%),linear-gradient(145deg,#393253a8_0%,#202139a8_54%,#142333b8_100%)] [&:not(.catalog-filter-card)]:[box-shadow:inset_0_1px_0_#ffffff24,inset_0_-1px_0_#ffffff08,0_16px_42px_#05061150] [&:not(.catalog-filter-card)]:[backdrop-filter:blur(24px)_saturate(170%)] [&.category-card:hover]:[border-color:#bca2ff9c] [&.category-card:hover]:[background:radial-gradient(120%_90%_at_0%_0%,#b77bff42,transparent_58%),radial-gradient(100%_90%_at_100%_100%,#e879f925,transparent_62%),linear-gradient(145deg,#45365fb8,#1c263bb8)] [&.category-card]:[white-space:normal] [&.category-card]:[height:auto]"
+                                        >
+
+                                            <Link
+                                                href={`/equipment/${rental?._id ?? ""}`}
+                                                className="flex min-w-0 flex-1 flex-col gap-4 rounded-xl focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-purple-400 sm:flex-row sm:items-center sm:gap-5"
+                                            >
+                                                {/* Equipment Image */}
+                                                <div className="relative w-full h-44 sm:w-20 sm:h-20 shrink-0 overflow-hidden rounded-xl">
+                                                    <Image
+                                                        src={rental?.customerImage || "/images/gear-0.webp"}
+                                                        alt={rental?.customerName || "Equipment"}
+                                                        fill
+                                                        sizes="80px"
+                                                        className="object-cover group-hover:scale-105 transition-transform duration-500"
+                                                    />
+                                                </div>
+
+                                                {/* Equipment Details */}
+                                                <div className="flex-1 min-w-0 space-y-2">
+
+                                                    {/* Name and Category */}
+                                                    <div className="flex flex-wrap items-center gap-2">
+
+                                                        <h3 className="text-base font-bold text-white">
+                                                            {rental?.customerName}
+                                                        </h3>
+
+                                                      
+
+                                                        <Badge className="bg-purple-500/10 text-purple-200 border border-purple-400/20">
+                                                            {rental?.equipmentCategory}
+                                                        </Badge>
+
+                                                    </div>
+
+                                                    {/* Location */}
+
+                                                    {/* Price and Stock */}
+                                                    <div className="flex flex-wrap items-center gap-x-4 gap-y-2 text-sm">
+
+                                                        <p className="font-semibold text-lg text-[#d8b4fe]">
+                                                            ${rental?.rentalPrice || "0"}
+                                                            <span className="text-xs text-[#A1A1AA] font-normal">
+                                                                {" "}/ {rental?.rentalType || "N/A"}
+                                                            </span>
+                                                        </p>
+
+                                                        <span className="hidden sm:block text-white/30">•</span>
+
+
+                                                    </div>
+
+                                                    {/* Owner */}
+                                                    <p className="text-xs text-[#A1A1AA]">
+                                                        Owner: {rental?.owner?.name || "Unknown"}
+                                                    </p>
+
+                                                    <p className="text-xs font-semibold text-purple-300">
+                                                        View details
+                                                    </p>
+                                                </div>
+                                            </Link>
+
+                                            {/* Action Buttons */}
+                                           
+
+
+                                        </div>
+
+                                    ))
+                                ) : (
+
+                                    <div className="glass text-center py-16 rounded-2xl [&]:[border:1px_solid_#d9ceff2e] [&]:[border-radius:14px] [&]:[background:radial-gradient(125%_90%_at_0%_0%,#a56eff20,transparent_58%),radial-gradient(105%_90%_at_100%_100%,#e879f914,transparent_62%),linear-gradient(145deg,#282541b8_0%,#171725b8_54%,#121a27c2_100%)] [&]:[box-shadow:inset_0_1px_0_#ffffff16,0_16px_42px_#05061145] [&]:[backdrop-filter:blur(22px)_saturate(155%)] [&[data-slot=card]]:[padding-block:0] [&[data-slot=card]]:[gap:0] [&.padded[data-slot=card]]:[padding:clamp(16px,3vw,30px)] [&.info-card[data-slot=card]]:[padding:18px] [&.metric[data-slot=card]]:[padding:15px] [&.metric[data-slot=card]]:[gap:12px] [&.metric[data-slot=card]]:[flex-direction:row] [&.filters[data-slot=card]]:[padding:15px] [&.filters[data-slot=card]]:[gap:12px] [&.filters[data-slot=card]]:[display:grid] [&:not(.catalog-filter-card)]:[border-color:#e0d8ff3b] [&:not(.catalog-filter-card)]:[background:radial-gradient(125%_90%_at_0%_0%,#a56eff29,transparent_58%),radial-gradient(105%_90%_at_100%_100%,#e879f91c,transparent_62%),linear-gradient(145deg,#393253a8_0%,#202139a8_54%,#142333b8_100%)] [&:not(.catalog-filter-card)]:[box-shadow:inset_0_1px_0_#ffffff24,inset_0_-1px_0_#ffffff08,0_16px_42px_#05061150] [&:not(.catalog-filter-card)]:[backdrop-filter:blur(24px)_saturate(170%)] [&.category-card:hover]:[border-color:#bca2ff9c] [&.category-card:hover]:[background:radial-gradient(120%_90%_at_0%_0%,#b77bff42,transparent_58%),radial-gradient(100%_90%_at_100%_100%,#e879f925,transparent_62%),linear-gradient(145deg,#45365fb8,#1c263bb8)] [&.category-card]:[white-space:normal] [&.category-card]:[height:auto]">
+                                        <p className="text-[#A1A1AA]">
+                                            No equipment found.
                                         </p>
                                     </div>
 

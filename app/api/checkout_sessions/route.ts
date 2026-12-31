@@ -7,7 +7,7 @@ import { stripe } from "@/lib/stripe"
 export async function POST(request: Request) {
   try {
     const userSession = await getSession()
-    if (!userSession?.user?.email) {
+    if (!userSession?.user?.id) {
       return NextResponse.json(
         { error: "Please sign in before booking equipment." },
         { status: 401 }
@@ -17,6 +17,22 @@ export async function POST(request: Request) {
     const formData = await request.formData()
     const equipmentId = formData.get("equipmentId")
     const quantity = Number(formData.get("quantity"))
+    const emailValue = formData.get("email")
+
+    // The buyer confirms (or corrects) their email on the checkout page. It
+    // falls back to the signed-in account email so older clients keep working.
+    const customerEmail = (
+      typeof emailValue === "string" && emailValue.trim()
+        ? emailValue.trim()
+        : (userSession.user.email ?? "")
+    ).trim()
+
+    if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(customerEmail)) {
+      return NextResponse.json(
+        { error: "Please provide a valid email address for this purchase." },
+        { status: 400 }
+      )
+    }
 
     if (typeof equipmentId !== "string" || !equipmentId) {
       return NextResponse.json(
@@ -72,7 +88,12 @@ export async function POST(request: Request) {
         },
       ],
       mode: "payment",
-      customer_email: userSession.user.email,
+      customer_email: customerEmail,
+      // Stripe's payment record keeps its own email fields: without this the
+      // Dashboard payment and the receipt show no email at all.
+      payment_intent_data: {
+        receipt_email: customerEmail,
+      },
       metadata: {
         equipmentId: equipment._id,
         equipmentName: equipment.name,
@@ -80,7 +101,7 @@ export async function POST(request: Request) {
         quantity: String(quantity),
         customerId: userSession.user.id,
         customerName: userSession.user.name || "",
-        customerEmail: userSession.user.email,
+        customerEmail,
         customerImage: userSession.user.image || "",
         ownerName: equipment.seller.name,
         ownerEmail: equipment.seller.email,

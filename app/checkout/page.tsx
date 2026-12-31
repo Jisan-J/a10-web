@@ -2,6 +2,7 @@ import { LockKeyhole } from "lucide-react"
 
 import { CheckoutPaymentForm } from "@/components/checkout-payment-form"
 import { getSingleEquipment } from "@/lib/api/equipments"
+import { getSession } from "@/lib/core/server"
 import type { EquipmentDataType } from "@/lib/eqtype"
 import { redirect } from "next/navigation"
 
@@ -61,6 +62,9 @@ export default async function CheckoutPage({
             'Order canceled -- continue to shop around and check out when you\'re ready.'
         )
     }
+
+    const session = await getSession();
+
     return (
 
 
@@ -104,6 +108,7 @@ export default async function CheckoutPage({
                 <CheckoutPaymentForm
                     equipmentId={equipment?._id}
                     quantity={quantity}
+                    email={session?.user?.email ?? ""}
                 />
 
                 <p className="mt-4 text-center text-xs text-[#A1A1AA]">
