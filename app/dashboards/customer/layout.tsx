@@ -1,0 +1,9 @@
+import { requirRole } from '@/lib/core/server';
+import React from 'react';
+
+const CustomerLayout = async({children}:{children:React.ReactNode}) => {
+   await requirRole('customer');
+    return children;
+};
+
+export default CustomerLayout;
